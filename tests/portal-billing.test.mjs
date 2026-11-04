@@ -337,3 +337,18 @@ test("an admin can add a realistic paid £200 demo customer set once", async (t)
   assert.equal(refreshedDemo.username, "alex_1998");
   assert.equal(new Date(refreshedDemo.ends_at).getUTCDate(), 1);
 });
+
+
+test("a cookie-free Simply Pay manager session can list and open a customer", async (t) => {
+  const { env } = setup(t);
+  const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
+  const member = await register(env, "manager-detail@example.test", "Managed Customer");
+  const headers = { Origin: "https://simply-pay.pages.dev", "X-PlexPoint-Manager-Session": admin.cookie.split("=")[1] };
+  const users = await adminUsersResponse(new Request("https://portal.example.test/api/portal/admin/users", { headers }), env);
+  assert.equal(users.status, 200);
+  assert.ok((await users.json()).users.some(user => user.id === member.user.id));
+  const detail = await adminBillingResponse(new Request(`https://portal.example.test/api/portal/admin/billing?userId=${member.user.id}`, { headers }), env);
+  assert.equal(detail.status, 200, await detail.clone().text());
+  assert.equal((await detail.json()).account.id, member.user.id);
+  assert.equal(detail.headers.get("Access-Control-Allow-Origin"), headers.Origin);
+});
