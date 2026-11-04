@@ -1,6 +1,7 @@
 import { newAccountReferralStatements, readReferralCode, referralCookie } from "./referral-core.js";
 
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
+const MANAGER_SESSION_MS = 90 * 24 * 60 * 60 * 1000;
 // Workers Web Crypto supports a maximum of 100,000 PBKDF2 iterations.
 const ITERATIONS = 100000;
 const WINDOW_MS = 15 * 60 * 1000;
@@ -232,13 +233,24 @@ async function login(db, request, body, now) {
 
 async function sessionUser(db, request, now = Date.now()) {
   const token = readToken(request);
-  return token ? await db.prepare(`SELECT u.id, u.email, u.display_name, u.created_at,
+  if (!token) return null;
+  const tokenHash = await digest(token);
+  const row = await db.prepare(`SELECT u.id, u.email, u.display_name, u.created_at,
     p.plex_id, p.username AS plex_username, l.tautulli_user_id
     FROM auth_sessions s JOIN users u ON u.id = s.user_id
     LEFT JOIN plex_identities p ON p.user_id = u.id
     LEFT JOIN plex_account_links l ON l.user_id = u.id
     WHERE s.token_hash = ? AND s.expires_at > ? AND u.account_status = 'enabled'`)
-    .bind(await digest(token), now).first() : null;
+    .bind(tokenHash, now).first();
+  // Remember the payment manager while it is in use. Cookie-only portal sessions
+  // keep their normal lifetime; expired, revoked and disabled sessions stay invalid.
+  if (row && isAdminEmail(row.email) && isManagerOrigin(request.headers.get("Origin"))
+    && request.headers.get("X-PlexPoint-Manager-Session") === token) {
+    await db.prepare(`UPDATE auth_sessions SET expires_at = ?
+      WHERE token_hash = ? AND expires_at > ? AND expires_at < ?`)
+      .bind(now + MANAGER_SESSION_MS, tokenHash, now, now + MANAGER_SESSION_MS - 24 * 60 * 60 * 1000).run();
+  }
+  return row;
 }
 
 async function currentSession(db, request, now) {

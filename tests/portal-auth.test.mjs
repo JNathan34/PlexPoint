@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import { authResponse } from "../shared/portal/auth.js";
+import { authResponse, sessionUser } from "../shared/portal/auth.js";
 
 function setup(t, { avatars = true } = {}) {
   const sqlite = new DatabaseSync(":memory:");
@@ -229,4 +229,47 @@ test("registration batches roll back and never leak database errors", async (t) 
   assert.doesNotMatch(await response.text(), /private failure/);
   assert.equal(sqlite.prepare("SELECT count(*) AS n FROM users").get().n, 0);
   assert.equal(sqlite.prepare("SELECT count(*) AS n FROM password_credentials").get().n, 0);
+});
+
+
+test("trusted payment manager sessions renew for 90 idle days without reviving expired sessions", async (t) => {
+  const { call, sqlite, env } = setup(t);
+  const registered = await call("register", { ...details, email: "jacobnathan1718@gmail.com" });
+  const cookie = cookieOf(registered);
+  const token = cookie.split("=")[1];
+  const initial = sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at;
+  const now = Date.now();
+  const managerRequest = (origin = "https://simply-pay.pages.dev") => request("session", undefined, {
+    origin, headers: { "X-PlexPoint-Manager-Session": token },
+  });
+  assert.ok(await sessionUser(env.PORTAL_DB, managerRequest(), now));
+  const renewed = sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at;
+  assert.equal(renewed, now + 90 * 86400000);
+  assert.ok(renewed > initial);
+  assert.ok(await sessionUser(env.PORTAL_DB, managerRequest(), now + 8 * 86400000));
+  assert.equal(sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at, now + 98 * 86400000);
+  assert.equal(await sessionUser(env.PORTAL_DB, managerRequest("https://untrusted.example"), now), null);
+  sqlite.exec("UPDATE users SET account_status = 'disabled'");
+  assert.equal(await sessionUser(env.PORTAL_DB, managerRequest(), now), null);
+  sqlite.exec("UPDATE users SET account_status = 'enabled'; UPDATE auth_sessions SET created_at = 0, expires_at = 1");
+  assert.equal(await sessionUser(env.PORTAL_DB, managerRequest(), now), null);
+  assert.equal(sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at, 1);
+});
+
+test("ordinary portal cookies and non-owner manager sessions retain their original expiry", async (t) => {
+  const { call, sqlite, env } = setup(t);
+  for (const email of ["jacobnathan1718@gmail.com", "fan@example.test"]) {
+    sqlite.exec("DELETE FROM auth_sessions");
+    const registered = await call("register", { ...details, email });
+    const cookie = cookieOf(registered);
+    const initial = sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at;
+    assert.ok(await sessionUser(env.PORTAL_DB, request("session", undefined, { cookie })));
+    assert.equal(sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at, initial);
+    if (email === "fan@example.test") {
+      assert.ok(await sessionUser(env.PORTAL_DB, request("session", undefined, {
+        origin: "https://simply-pay.pages.dev", headers: { "X-PlexPoint-Manager-Session": cookie.split("=")[1] },
+      })));
+      assert.equal(sqlite.prepare("SELECT expires_at FROM auth_sessions").get().expires_at, initial);
+    }
+  }
 });
