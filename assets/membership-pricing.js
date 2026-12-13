@@ -1,6 +1,5 @@
 // New rates start at midnight UK time on 1 January (GMT).
 export const effectiveAt = Date.UTC(2027, 0, 1);
-const noticeEndsAt = Date.UTC(2027, 1, 1);
 const januaryPrices = Object.freeze({
   bronze: 350, silver: 450, gold: 600, diamond: 800, ruby: 1100, platinum: 1500,
 });
@@ -21,10 +20,14 @@ export function useMembershipClock(react) {
   const [now, setNow] = react.useState(Date.now);
   react.useEffect(() => {
     const sync = () => setNow(Date.now());
-    const nextBoundary = now < effectiveAt ? effectiveAt : noticeEndsAt;
-    const timer = now < noticeEndsAt
-      ? window.setTimeout(sync, Math.min(nextBoundary - now, 2_147_483_647))
-      : null;
+    let timer = null;
+    // Read the live clock, not the commit time of the previous React render.
+    const schedule = () => {
+      const remaining = effectiveAt - Date.now();
+      if (remaining <= 0) sync();
+      else timer = window.setTimeout(schedule, Math.min(remaining, 2_147_483_647));
+    };
+    if (now < effectiveAt) schedule();
     document.addEventListener("visibilitychange", sync);
     return () => {
       window.clearTimeout(timer);
@@ -35,8 +38,7 @@ export function useMembershipClock(react) {
 }
 
 export function membershipNotice({ jsx, jsxs }, now) {
-  if (now >= noticeEndsAt) return null;
-  const upcoming = now < effectiveAt;
+  if (now >= effectiveAt) return null;
   return jsxs("aside", {
     className: "pp-price-update",
     "aria-labelledby": "membership-price-update",
@@ -61,18 +63,16 @@ export function membershipNotice({ jsx, jsxs }, now) {
               jsx("p", { className: "pp-price-update__label", children: "Membership update" }),
               jsxs("h3", {
                 id: "membership-price-update",
-                children: upcoming ? ["New prices from ", jsx("time", { dateTime: "2027-01-01", children: "1 January 2027" })]
-                  : "January prices are now in effect",
+                children: ["New prices from ", jsx("time", { dateTime: "2027-01-01", children: "1 January 2027" })],
               }),
             ],
           }),
         ],
       }),
-      jsx("p", { className: "pp-price-update__copy", children: upcoming
-        ? "Current rates apply until then. The new rates are for new and existing members. Platinum and add-ons stay the same."
-        : "The new rates apply to new and existing members. Platinum and add-ons stay the same.",
+      jsx("p", { className: "pp-price-update__copy",
+        children: "Current rates apply until then. The new rates are for new and existing members. Platinum and add-ons stay the same.",
       }),
-      upcoming && jsxs("details", {
+      jsxs("details", {
         className: "pp-price-update__details",
         children: [
           jsxs("summary", { children: [

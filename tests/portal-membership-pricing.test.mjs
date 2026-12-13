@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { effectiveAt, membershipTier, membershipNotice } from "../assets/membership-pricing.js";
+import { effectiveAt, membershipTier, membershipNotice, useMembershipClock } from "../assets/membership-pricing.js";
 
 const before = effectiveAt - 1;
 const rows = [
@@ -22,15 +22,47 @@ test("each rate changes only at the January UK boundary; Platinum is unchanged",
   assert.equal(membershipTier(addon, effectiveAt), addon);
 });
 
-test("notice previews the new prices then shows the change has taken effect", () => {
+test("notice previews the new prices right up to the boundary and then disappears", () => {
   const jsx = (tag, props) => ({ tag, ...props });
   const react = { jsx, jsxs: jsx };
   const prior = JSON.stringify(membershipNotice(react, before));
   assert.match(prior, /1 January 2027/);
   assert.match(prior, /£3\.50/);
+  assert.match(prior, /January price list/);
   assert.match(prior, /new and existing/);
-  const after = JSON.stringify(membershipNotice(react, effectiveAt));
-  assert.match(after, /prices are now in effect/);
-  assert.doesNotMatch(after, /Current rates apply until/);
+  assert.equal(membershipNotice(react, effectiveAt), null);
+  assert.equal(membershipNotice(react, effectiveAt + 1), null);
   assert.equal(membershipNotice(react, Date.UTC(2027, 1, 1)), null);
+});
+
+test("a visible tab uses a live-clock timer and crosses at midnight without refreshing", (t) => {
+  const observed = effectiveAt - 1100;
+  let current = effectiveAt - 1000, changed, scheduled, removed, listener;
+  t.mock.method(Date, "now", () => current);
+  globalThis.window = {
+    setTimeout(cb, ms) { scheduled = { cb, ms }; return 1; },
+    clearTimeout(id) { assert.equal(id, 1); },
+  };
+  globalThis.document = {
+    addEventListener(type, fn) { assert.equal(type, "visibilitychange"); listener = fn; },
+    removeEventListener(type, fn) { assert.equal(type, "visibilitychange"); removed = fn; },
+  };
+  try {
+    let cleanup;
+    const react = {
+      useState: () => [observed, value => { changed = value; }],
+      useEffect(fn) { cleanup = fn(); },
+    };
+    assert.equal(useMembershipClock(react), observed);
+    assert.equal(scheduled.ms, 1000); // not the stale 1100 ms from the render
+    current = effectiveAt - 1;
+    scheduled.cb(); // extra guard if a browser dispatches early
+    assert.equal(scheduled.ms, 1);
+    assert.equal(changed, undefined);
+    current = effectiveAt;
+    scheduled.cb();
+    assert.equal(changed, effectiveAt);
+    cleanup();
+    assert.equal(removed, listener);
+  } finally { delete globalThis.window; delete globalThis.document; }
 });
