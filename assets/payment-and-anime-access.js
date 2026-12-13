@@ -1109,7 +1109,7 @@ function addRevolutPaymentOption() {
     const stripeLink = [...dialog.querySelectorAll("a")].find((link) =>
       /buy\.stripe\.com/.test(link.href),
     );
-    if (!stripeLink) continue;
+    if (!stripeLink && !dialog.hasAttribute("data-plexpoint-updated-membership")) continue;
 
     const stripeLabel = [...dialog.querySelectorAll("p")].find(
       (element) => element.textContent === "Stripe checkout",
@@ -1121,7 +1121,7 @@ function addRevolutPaymentOption() {
       summaryGrid?.classList.add("grid-cols-1");
     }
 
-    const stripePanel = stripeLink.closest("div.rounded-2xl");
+    const stripePanel = stripeLink?.closest("div.rounded-2xl");
 
     if (dialog.querySelector("[data-revolut-payment]")) {
       if (stripePanel) stripePanel.style.display = "none";
@@ -1147,7 +1147,10 @@ function addRevolutPaymentOption() {
     note.textContent = "Put the plan name in the payment note and send the correct amount shown above for the plan you want. Then send a WhatsApp message so access can be confirmed.";
 
     panel.append(link, note);
-    stripePanel?.insertAdjacentElement("beforebegin", panel);
+    if (stripePanel) stripePanel.insertAdjacentElement("beforebegin", panel);
+    else if (stripeLabel?.parentElement?.parentElement) {
+      stripeLabel.parentElement.parentElement.insertAdjacentElement("afterend", panel);
+    }
     if (stripePanel) stripePanel.style.display = "none";
   }
 }
