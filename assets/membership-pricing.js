@@ -38,27 +38,59 @@ export function membershipNotice({ jsx, jsxs }, now) {
   if (now >= noticeEndsAt) return null;
   const upcoming = now < effectiveAt;
   return jsxs("aside", {
-    className: "mb-6 rounded-2xl border border-primary/25 bg-primary/[0.06] p-4 sm:p-5 md:mb-8",
+    className: "pp-price-update",
     "aria-labelledby": "membership-price-update",
     "data-testid": "membership-price-notice",
     children: [
-      jsx("h3", {
-        id: "membership-price-update",
-        className: "text-base font-semibold text-white sm:text-xl",
-        children: upcoming ? "Membership prices change on 1 January 2027" : "January membership prices are now in effect",
+      jsxs("div", {
+        className: "pp-price-update__heading",
+        children: [
+          jsx("span", {
+            className: "pp-price-update__icon", "aria-hidden": true,
+            children: jsxs("svg", {
+              viewBox: "0 0 24 24", fill: "none", stroke: "currentColor",
+              strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round",
+              children: [
+                jsx("rect", { x: 3, y: 5, width: 18, height: 16, rx: 3 }),
+                jsx("path", { d: "M16 3v4M8 3v4M3 10h18m-12 5h6" }),
+              ],
+            }),
+          }),
+          jsxs("div", {
+            children: [
+              jsx("p", { className: "pp-price-update__label", children: "Membership update" }),
+              jsxs("h3", {
+                id: "membership-price-update",
+                children: upcoming ? ["New prices from ", jsx("time", { dateTime: "2027-01-01", children: "1 January 2027" })]
+                  : "January prices are now in effect",
+              }),
+            ],
+          }),
+        ],
       }),
-      jsx("p", {
-        className: "mt-2 text-sm leading-6 text-muted-foreground",
-        children: upcoming
-          ? "The new rates apply to new and existing members from 1 January. Current rates apply until then. Platinum stays at £15/month and add-ons are unchanged."
-          : "The new rates apply to new and existing members. Platinum stays at £15/month and add-ons are unchanged.",
+      jsx("p", { className: "pp-price-update__copy", children: upcoming
+        ? "Current rates apply until then. The new rates are for new and existing members. Platinum and add-ons stay the same."
+        : "The new rates apply to new and existing members. Platinum and add-ons stay the same.",
       }),
-      upcoming && jsx("ul", {
-        className: "mt-2 text-sm leading-6 text-muted-foreground",
-        "aria-label": "Monthly rates from 1 January",
-        children: tierNames.map((id) => jsxs("li", {
-          children: [id[0].toUpperCase() + id.slice(1), ": ", pounds.format(januaryPrices[id] / 100), "/month"],
-        }, id)),
+      upcoming && jsxs("details", {
+        className: "pp-price-update__details",
+        children: [
+          jsxs("summary", { children: [
+            jsx("span", { children: "January price list" }),
+            jsx("svg", { viewBox: "0 0 16 16", "aria-hidden": true, fill: "none", stroke: "currentColor", strokeWidth: 1.5, children: jsx("path", { d: "m4 6 4 4 4-4", strokeLinecap: "round", strokeLinejoin: "round" }) }),
+          ] }),
+          jsx("p", { className: "pp-price-update__unit", children: "Monthly rates from 1 January" }),
+          jsx("ul", {
+            className: "pp-price-update__rates", role: "list",
+            "aria-label": "Monthly rates from 1 January",
+            children: tierNames.map((id) => jsxs("li", {
+              children: [
+                jsx("span", { children: id[0].toUpperCase() + id.slice(1) }),
+                jsx("strong", { children: pounds.format(januaryPrices[id] / 100) }),
+              ],
+            }, id)),
+          }),
+        ],
       }),
     ],
   });

@@ -1,0 +1,55 @@
+/* An announcement, not a second set of plan cards. */
+#membership { scroll-margin-top: 4.75rem; }
+.pp-price-update {
+  color: #f8fafc;
+  background: radial-gradient(ellipse at top left, #ff8a0821, transparent 58%), #111824;
+  border: 1px solid #ff9e4245;
+  border-radius: 1rem;
+  padding: 0.875rem 1rem;
+  margin: 0 0 1rem;
+  box-shadow: 0 8px 24px #070c1638;
+}
+.pp-price-update__heading { display: flex; align-items: center; gap: .75rem; }
+.pp-price-update__icon {
+  inline-size: 2.5rem; block-size: 2.5rem; flex: 0 0 auto;
+  display: grid; place-items: center; border-radius: .7rem;
+  background: #ff9e421a; border: 1px solid #ff9e4242; color: #ffc27b;
+}
+.pp-price-update__icon svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.pp-price-update__label {
+  font-size: .6875rem; line-height: 1.25; letter-spacing: .13em;
+  text-transform: uppercase; font-weight: 750; color: #ffc27b; margin: 0 0 .2rem;
+}
+.pp-price-update h3 { margin: 0; color: inherit; font-size: 1rem; font-weight: 700; line-height: 1.25; }
+.pp-price-update time { white-space: nowrap; }
+.pp-price-update__copy {
+  font-size: .8125rem; line-height: 1.45; color: #c4cedb; margin: .6rem 0 0;
+}
+.pp-price-update__details { margin-top: .25rem; }
+.pp-price-update summary {
+  display: inline-flex; align-items: center; min-height: 44px; gap: .35rem;
+  list-style: none; font-size: .8125rem; font-weight: 700; color: #ffc27b; cursor: pointer;
+}
+.pp-price-update summary::-webkit-details-marker { display: none; }
+.pp-price-update summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+.pp-price-update summary:focus-visible { outline: 2px solid #ffc27b; outline-offset: 3px; border-radius: 4px; }
+.pp-price-update summary svg { width: 1rem; height: 1rem; }
+.pp-price-update details[open] summary svg { transform: rotate(180deg); }
+.pp-price-update__unit { color: #c4cedb; font-size: .75rem; margin: .125rem 0 .5rem; }
+.pp-price-update__rates {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem;
+  font-size: .75rem; margin: 0; padding: 0; list-style: none;
+}
+.pp-price-update__rates li {
+  border: 1px solid #ffffff19; border-radius: .5rem; padding: .4rem .5rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem .3rem;
+  background: #ffffff08; color: #d5dee9;
+}
+.pp-price-update__rates strong { color: #fff; font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) {
+  #membership { scroll-margin-top: 2rem; }
+  .pp-price-update { padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+  .pp-price-update h3 { font-size: 1.1875rem; }
+  .pp-price-update__rates { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 44rem; }
+  .pp-price-update__copy, .pp-price-update summary { font-size: .875rem; }
+}
