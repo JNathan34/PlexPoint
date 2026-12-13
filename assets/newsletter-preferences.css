@@ -1,0 +1,14 @@
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top right,#3e291a 0,transparent 50%),#121922;color:#f7f9fc}
+.preferences{max-width:42rem;margin:0 auto;padding:clamp(1rem,5vw,3.5rem) 1rem}
+.glass{margin:1rem 0;padding:clamp(1rem,5vw,2rem);border:1px solid #39414e;border-radius:1rem;background:#18202bcc;box-shadow:0 10px 34px #0003}
+.brand{display:flex;align-items:center;gap:.6rem;color:#ffbc78;font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.11em}
+h1{font-size:clamp(1.6rem,5vw,2.35rem);line-height:1.16;margin:1rem 0 .65rem}
+p{color:#d6dee8}
+a{color:#ffc484}button{font:inherit;font-weight:700;padding:.65rem 1rem;min-height:44px;margin-top:.75rem;border:none;border-radius:.65rem;background:#ffc484;color:#26180b;cursor:pointer}
+button:disabled{opacity:.58;cursor:wait}
+label{display:flex;align-items:flex-start;gap:.6rem}
+input[type=checkbox]{height:1.15rem;width:1.15rem;margin-top:.2rem;flex:none;accent-color:#ffc484}
+#error{color:#ffb2ad}
+:focus-visible{outline:2px solid #ffc484;outline-offset:3px}

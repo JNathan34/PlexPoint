@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>PlexPoint Weekly | Email preferences</title>
+  <link rel="icon" type="image/png" href="/plexpoint-logo.png">
+  <link rel="stylesheet" href="/assets/newsletter-preferences.css?v=1">
+  <script type="module" src="/assets/newsletter-preferences.js?v=1"></script>
+</head>
+<body>
+  <main class="preferences">
+    <a class="back" href="/account/">← My PlexPoint</a>
+    <div class="glass">
+      <div class="brand"><img src="/plexpoint-logo.png" width="34" height="34" alt=""> PlexPoint Weekly</div>
+      <h1>Email preferences</h1>
+      <p>Get one weekly email with new films and shows, popular picks and occasional PlexPoint news. This is optional and does not affect your PlexPoint membership.</p>
+      <p id="status" role="status">Checking your preferences…</p>
+      <p id="error" role="alert" hidden></p>
+      <a id="sign-in" href="/account/" hidden>Sign in to My PlexPoint</a>
+      <form id="subscribe" hidden>
+        <label><input type="checkbox" id="consent" required> I want PlexPoint Weekly sent to the email on my account.</label>
+        <button type="submit">Request confirmation email</button>
+      </form>
+      <button type="button" id="unsubscribe" hidden>Unsubscribe</button>
+      <noscript>Enable JavaScript to manage your newsletter preference. A recipient unsubscribe link still works without JavaScript.</noscript>
+    </div>
+  </main>
+</body>
+</html>

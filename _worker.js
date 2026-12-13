@@ -60,7 +60,7 @@ function notImplementedClass(name) {
 }
 var init_utils = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/_internal/utils.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -74,7 +74,7 @@ var init_utils = __esm({
 var _timeOrigin, _performanceNow, nodeTiming, PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceResourceTiming, PerformanceObserverEntryList, Performance, PerformanceObserver, performance;
 var init_performance = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -321,7 +321,7 @@ var init_performance = __esm({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/perf_hooks.mjs
 var init_perf_hooks = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/perf_hooks.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -359,7 +359,7 @@ var init_performance2 = __esm({
 var noop_default;
 var init_noop = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/mock/noop.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -373,7 +373,7 @@ import { Writable } from "node:stream";
 var _console, _ignoreErrors, _stderr, _stdout, log, info, trace, debug, table, error, warn, createTask, clear, count, countReset, dir, dirxml, group, groupEnd, groupCollapsed, profile, profileEnd, time, timeEnd, timeLog, timeStamp, Console, _times, _stdoutErrorHandler, _stderrErrorHandler;
 var init_console = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/console.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -416,7 +416,7 @@ var init_console = __esm({
 var workerdConsole, assert, clear2, context, count2, countReset2, createTask2, debug2, dir2, dirxml2, error2, group2, groupCollapsed2, groupEnd2, info2, log2, profile2, profileEnd2, table2, time2, timeEnd2, timeLog2, timeStamp2, trace2, warn2, console_default;
 var init_console2 = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -479,7 +479,7 @@ var init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console = __
 var hrtime;
 var init_hrtime = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -507,7 +507,7 @@ var init_hrtime = __esm({
 var ReadStream;
 var init_read_stream = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -533,7 +533,7 @@ var init_read_stream = __esm({
 var WriteStream;
 var init_write_stream = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -591,7 +591,7 @@ var init_write_stream = __esm({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/tty.mjs
 var init_tty = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/tty.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -604,7 +604,7 @@ var init_tty = __esm({
 var NODE_VERSION;
 var init_node_version = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -617,7 +617,7 @@ import { EventEmitter } from "node:events";
 var Process;
 var init_process = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/process.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -864,7 +864,7 @@ var init_process = __esm({
 var globalProcess, getBuiltinModule, workerdProcess, unenvProcess, exit, features, platform, _channel, _debugEnd, _debugProcess, _disconnect, _events, _eventsCount, _exiting, _fatalException, _getActiveHandles, _getActiveRequests, _handleQueue, _kill, _linkedBinding, _maxListeners, _pendingMessage, _preload_modules, _rawDebug, _send, _startProfilerIdleNotifier, _stopProfilerIdleNotifier, _tickCallback, abort, addListener, allowedNodeEnvironmentFlags, arch, argv, argv0, assert2, availableMemory, binding, channel, chdir, config, connected, constrainedMemory, cpuUsage, cwd, debugPort, disconnect, dlopen, domain, emit, emitWarning, env, eventNames, execArgv, execPath, exitCode, finalization, getActiveResourcesInfo, getegid, geteuid, getgid, getgroups, getMaxListeners, getuid, hasUncaughtExceptionCaptureCallback, hrtime3, initgroups, kill, listenerCount, listeners, loadEnvFile, mainModule, memoryUsage, moduleLoadList, nextTick, off, on, once, openStdin, permission, pid, ppid, prependListener, prependOnceListener, rawListeners, reallyExit, ref, release, removeAllListeners, removeListener, report, resourceUsage, send, setegid, seteuid, setgid, setgroups, setMaxListeners, setSourceMapsEnabled, setuid, setUncaughtExceptionCaptureCallback, sourceMapsEnabled, stderr, stdin, stdout, throwDeprecation, title, traceDeprecation, umask, unref, uptime, version, versions, _process, process_default;
 var init_process2 = __esm({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1143,7 +1143,7 @@ async function newAccountReferralStatements(db, request, user, now) {
 var REFERRAL_COOKIE_SECONDS;
 var init_referral_core = __esm({
   "../shared/portal/referral-core.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1421,7 +1421,7 @@ async function authResponse(request, env2, action) {
 var SESSION_SECONDS, MANAGER_SESSION_MS, ITERATIONS, WINDOW_MS, ADMIN_EMAIL, SIMPLY_PAY_MANAGER_ORIGINS, encoder, hex, randomHex, digest, AuthError;
 var init_auth = __esm({
   "../shared/portal/auth.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1925,7 +1925,7 @@ async function avatarResponse(request, env2, fetcher = fetch) {
 var DEFAULT_OVERSEERR_URL, MAX_JSON_BYTES, MAX_AVATAR_BYTES, USER_PAGE_SIZE, MAX_USER_PAGES, normalized;
 var init_overseerr = __esm({
   "../shared/portal/overseerr.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -2324,7 +2324,7 @@ async function referralLandingResponse(request, env2, code) {
 var WHATSAPP_NUMBER, MAX_REFERRALS, REWARDS;
 var init_referrals = __esm({
   "../shared/portal/referrals.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3151,7 +3151,7 @@ async function adminBillingResponse(request, env2) {
 var DAY_MS, ACCESS_STATUSES, PAYMENT_METHODS, DEMO_CUSTOMERS, DEMO_EMAIL_DOMAINS;
 var init_billing = __esm({
   "../shared/portal/billing.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3253,7 +3253,7 @@ async function onRequest({ request, env: env2 }) {
 }
 var init_billing2 = __esm({
   "api/portal/admin/billing.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3357,7 +3357,7 @@ async function adminOverseerrUsersResponse(request, env2, fetcher = fetch) {
 var PAGE_SIZE, MAX_PAGES, emailPattern;
 var init_admin_overseerr = __esm({
   "../shared/portal/admin-overseerr.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3381,7 +3381,7 @@ async function onRequest2({ request, env: env2 }) {
 }
 var init_overseerr_users = __esm({
   "api/portal/admin/overseerr-users.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3396,7 +3396,7 @@ async function onRequest3({ request, env: env2 }) {
 }
 var init_referrals2 = __esm({
   "api/portal/admin/referrals.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3411,7 +3411,7 @@ async function onRequest4({ request, env: env2 }) {
 }
 var init_request_credits = __esm({
   "api/portal/admin/request-credits.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3541,7 +3541,7 @@ async function adminUsersResponse(request, env2) {
 }
 var init_admin = __esm({
   "../shared/portal/admin.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3558,7 +3558,7 @@ async function onRequest5({ request, env: env2 }) {
 }
 var init_users = __esm({
   "api/portal/admin/users.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3573,7 +3573,7 @@ async function onRequest6({ request, env: env2, params }) {
 }
 var init_action = __esm({
   "api/portal/auth/[action].js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3813,7 +3813,7 @@ async function plexAuthResponse(request, env2, action, fetcher = fetch) {
 var MAX_AGE;
 var init_plex_auth = __esm({
   "../shared/portal/plex-auth.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3840,7 +3840,7 @@ async function onRequest7({ request, env: env2, params }) {
 }
 var init_action2 = __esm({
   "api/portal/plex/[action].js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3853,7 +3853,7 @@ var init_action2 = __esm({
 var require_util = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/util.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3931,7 +3931,7 @@ var require_util = __commonJS({
 var require_validator = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/validator.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4258,7 +4258,7 @@ var require_validator = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 var require_OptionsBuilder = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"(exports) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4391,7 +4391,7 @@ var require_OptionsBuilder = __commonJS({
 var require_xmlNode = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4424,7 +4424,7 @@ var require_xmlNode = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 var require_DocTypeReader = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"(exports, module) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4721,7 +4721,7 @@ var require_DocTypeReader = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/strnum/strnum.js
 var require_strnum = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/strnum/strnum.js"(exports, module) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4816,7 +4816,7 @@ var require_strnum = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/ignoreAttributes.js
 var require_ignoreAttributes = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/ignoreAttributes.js"(exports, module) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4847,7 +4847,7 @@ var require_ignoreAttributes = __commonJS({
 var require_OrderedObjParser = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5473,7 +5473,7 @@ var require_OrderedObjParser = __commonJS({
 var require_node2json = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/node2json.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5568,7 +5568,7 @@ var require_node2json = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var require_XMLParser = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"(exports, module) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5633,7 +5633,7 @@ var require_XMLParser = __commonJS({
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
 var require_orderedJs2Xml = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js"(exports, module) {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5777,7 +5777,7 @@ var require_orderedJs2Xml = __commonJS({
 var require_json2xml = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6031,7 +6031,7 @@ var require_json2xml = __commonJS({
 var require_fxp = __commonJS({
   "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/fxp.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6525,7 +6525,7 @@ async function getFeaturedCollection(env2, options = {}) {
 var import_fast_xml_parser, parser, cache, DEFAULT_PLEX_FETCH_TIMEOUT_MS, DEFAULT_LIBRARY_TITLES;
 var init_plex_client = __esm({
   "../shared/plex-client.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6645,7 +6645,7 @@ async function cachedJson(context2, options) {
 var PLEX_API_CACHE_VERSION;
 var init_pages = __esm({
   "_lib/pages.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6673,7 +6673,7 @@ async function onRequestGet(context2) {
 }
 var init_anime_movies = __esm({
   "api/plex/anime-movies.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6698,7 +6698,7 @@ async function onRequestGet2(context2) {
 }
 var init_anime_shows = __esm({
   "api/plex/anime-shows.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6721,7 +6721,7 @@ async function onRequestGet3(context2) {
 }
 var init_collections = __esm({
   "api/plex/collections.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6742,7 +6742,7 @@ async function onRequestGet4(context2) {
 }
 var init_counts = __esm({
   "api/plex/counts.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6773,7 +6773,7 @@ async function onRequestGet5(context2) {
 }
 var init_featured_collection = __esm({
   "api/plex/featured-collection.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6826,7 +6826,7 @@ async function onRequestGet6(context2) {
 }
 var init_image = __esm({
   "api/plex/image.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6851,7 +6851,7 @@ async function onRequestGet7(context2) {
 }
 var init_movies = __esm({
   "api/plex/movies.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6872,7 +6872,7 @@ async function onRequestGet8(context2) {
 }
 var init_sections = __esm({
   "api/plex/sections.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6897,7 +6897,7 @@ async function onRequestGet9(context2) {
 }
 var init_shows = __esm({
   "api/plex/shows.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6961,7 +6961,7 @@ async function onRequestGet10(context2) {
 }
 var init_status = __esm({
   "api/plex/status.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6990,7 +6990,7 @@ async function onRequestGet11(context2) {
 }
 var init_top_rated = __esm({
   "api/plex/top-rated.ts"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7004,7 +7004,7 @@ var init_top_rated = __esm({
 var defaultLinks, defaultArticles;
 var init_portal_content = __esm({
   "../assets/portal-content.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7096,7 +7096,7 @@ function normalizeContent(content) {
 }
 var init_portal_utils = __esm({
   "../assets/portal-utils.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7132,7 +7132,7 @@ async function publicContentResponse(env2) {
 var publicContentQueries;
 var init_content = __esm({
   "../shared/portal/content.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7153,7 +7153,7 @@ async function onRequestGet12(context2) {
 }
 var init_content2 = __esm({
   "api/portal/content.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7247,7 +7247,7 @@ async function unsubscribeResponse(request, env2) {
 var TOKEN, PATH, OPTION;
 var init_newsletter = __esm({
   "../shared/portal/newsletter.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7266,7 +7266,7 @@ async function onRequest8({ request, env: env2 }) {
 }
 var init_unsubscribe = __esm({
   "api/newsletter/unsubscribe.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7395,7 +7395,7 @@ async function activityResponse(request, env2, fetcher = fetch) {
 var DEFAULT_TAUTULLI_URL, ACTIVITY_RANGE, ACTIVITY_LABEL, count3, normalized2;
 var init_activity = __esm({
   "../shared/portal/activity.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7422,7 +7422,7 @@ async function onRequest9({ request, env: env2 }) {
 }
 var init_activity2 = __esm({
   "api/portal/activity.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7437,7 +7437,7 @@ async function onRequest10({ request, env: env2 }) {
 }
 var init_avatar = __esm({
   "api/portal/avatar.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7452,7 +7452,7 @@ async function onRequest11({ request, env: env2 }) {
 }
 var init_billing3 = __esm({
   "api/portal/billing.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7467,7 +7467,7 @@ async function onRequest12({ request, env: env2 }) {
 }
 var init_referrals3 = __esm({
   "api/portal/referrals.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7482,7 +7482,7 @@ async function onRequest13({ request, env: env2 }) {
 }
 var init_requests = __esm({
   "api/portal/requests.js"() {
-    init_functionsRoutes_0_5636817772993992();
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7491,25 +7491,245 @@ var init_requests = __esm({
   }
 });
 
-// join/[code].js
-async function onRequest14({ request, env: env2, params }) {
-  return referralLandingResponse(request, env2, params.code);
+// ../shared/portal/newsletter-audience.js
+function endpointError(status, msg) {
+  return new AuthError(status, msg);
 }
-var init_code = __esm({
-  "join/[code].js"() {
-    init_functionsRoutes_0_5636817772993992();
+function json2(data, status = 200, headers = {}) {
+  return reply(data, status, { "Cache-Control": "no-store, private", "Referrer-Policy": "no-referrer", ...headers });
+}
+function secureEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let n = 0; n < a.length; n++) diff |= a.charCodeAt(n) ^ b.charCodeAt(n);
+  return diff === 0;
+}
+function canEnroll(env2) {
+  return env2.NEWSLETTER_SIGNUP_ENABLED === "true" && HEX.test(env2.NEWSLETTER_TOKEN_KEY ?? "") && env2.NEWSLETTER_TOKEN_KEY !== env2.NEWSLETTER_AUDIENCE_TOKEN;
+}
+function isEligibleEmail(email) {
+  return typeof email === "string" && email.length <= 254 && EMAIL.test(email);
+}
+async function signedToken(env2, type, row) {
+  if (!HEX.test(env2.NEWSLETTER_TOKEN_KEY ?? "")) throw endpointError(503, "Newsletter is not configured.");
+  const key = await crypto.subtle.importKey(
+    "raw",
+    Uint8Array.from(env2.NEWSLETTER_TOKEN_KEY.match(/../g), (x) => parseInt(x, 16)),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const payload = JSON.stringify([type, row.user_id, row.email, row.nonce, row.requested_at]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder2.encode(payload)));
+  return btoa(String.fromCharCode(...mac)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+}
+function confirmPage(title2, copy, body = "", status = 200) {
+  return new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title2} | PlexPoint</title><style>html{color-scheme:light dark}body{font:16px system-ui;line-height:1.5;padding:2rem}main{max-width:32rem;margin:10vh auto;border:1px solid GrayText;border-radius:1rem;padding:1.5rem}button{font:inherit;padding:.65rem 1rem;background:#ffc183;color:#261609;border:0;border-radius:.5rem;cursor:pointer}</style><main><small>PLEXPOINT WEEKLY</small><h1>${title2}</h1><p>${copy}</p>${body}<p><a href="/account/">Back to My PlexPoint</a></p></main></html>`, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store, private",
+      "Referrer-Policy": "no-referrer",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow, noarchive"
+    }
+  });
+}
+async function preferences(request, env2, db, now) {
+  const user = await sessionUser(db, request, now);
+  if (!user || !isEligibleEmail(user.email)) throw endpointError(401, "Sign in to your PlexPoint account.");
+  const email = user.email.toLowerCase();
+  const state = /* @__PURE__ */ __name(async () => {
+    const current = await db.prepare(`SELECT n.requested_at,n.expires_at,n.confirmed_at,s.unsubscribed_at
+      FROM newsletter_consent n LEFT JOIN newsletter_subscriptions s ON s.email=n.email AND s.subscribed_at=n.confirmed_at
+      WHERE n.user_id=? AND n.email=?`).bind(user.id, email).first();
+    const active = current?.confirmed_at != null && current.unsubscribed_at === null && !!await db.prepare("SELECT 1" + ACTIVE + " WHERE n.user_id=?").bind(user.id).first();
+    const pending = current?.confirmed_at === null && current.expires_at > now;
+    return json2({ status: active ? "subscribed" : pending ? "pending" : "off", canSubscribe: canEnroll(env2) });
+  }, "state");
+  if (request.method === "GET") return state();
+  if (request.method !== "POST") return json2({ message: "Method not allowed." }, 405, { Allow: "GET, POST" });
+  const body = await readBody(request);
+  if (body.action === "unsubscribe") {
+    await db.batch([
+      db.prepare(`UPDATE newsletter_subscriptions SET unsubscribed_at=MAX(subscribed_at,?)
+        WHERE unsubscribed_at IS NULL AND email IN (SELECT email FROM newsletter_consent WHERE user_id=? AND confirmed_at IS NOT NULL)`).bind(now, user.id),
+      db.prepare("DELETE FROM newsletter_consent WHERE user_id=? AND confirmed_at IS NULL").bind(user.id)
+    ]);
+    return state();
+  }
+  if (body.action !== "subscribe" || body.consent !== true || Object.keys(body).some((k) => !["action", "consent"].includes(k))) {
+    throw endpointError(400, "Explicitly agree to receive PlexPoint Weekly.");
+  }
+  if (!canEnroll(env2)) throw endpointError(503, "Newsletter sign-ups are not open yet.");
+  await db.prepare(`INSERT INTO newsletter_consent(user_id,email,nonce,consent_version,requested_at,expires_at)
+    SELECT id,lower(email),?,?,?,? FROM users WHERE id=? AND lower(email)=? AND account_status='enabled'
+    ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,nonce=excluded.nonce,consent_version=excluded.consent_version,
+      requested_at=excluded.requested_at,expires_at=excluded.expires_at,confirmed_at=NULL,confirmation_id=NULL
+    WHERE (newsletter_consent.confirmed_at IS NULL AND (newsletter_consent.expires_at<=excluded.requested_at OR newsletter_consent.email<>excluded.email))
+      OR (newsletter_consent.confirmed_at IS NOT NULL AND NOT EXISTS (SELECT 1 FROM newsletter_subscriptions s
+        WHERE s.email=excluded.email AND s.subscribed_at=newsletter_consent.confirmed_at AND s.unsubscribed_at IS NULL))
+    `).bind(randomHex(32), CONSENT_VERSION, now, now + CHALLENGE_TTL, user.id, email).run();
+  return state();
+}
+async function confirmation(request, env2, db, now) {
+  if (request.method !== "GET" && request.method !== "POST") return json2({ message: "Method not allowed." }, 405, { Allow: "GET, POST" });
+  const url = new URL(request.url);
+  const nonce = url.searchParams.get("r") ?? "", token = url.searchParams.get("t") ?? "";
+  const unavailable = /* @__PURE__ */ __name(() => confirmPage("This confirmation link is no longer valid", "Sign in to My PlexPoint to make a new request.", "", 400), "unavailable");
+  if (!HEX.test(nonce) || !TOKEN2.test(token) || url.searchParams.getAll("r").length !== 1 || url.searchParams.getAll("t").length !== 1) return unavailable();
+  if (!canEnroll(env2)) return confirmPage("Newsletter sign-ups are paused", "No subscription was changed.", "", 503);
+  if (request.method === "GET") return confirmPage(
+    "Confirm PlexPoint Weekly",
+    "Subscribe to the weekly email about new films and shows. You can unsubscribe at any time.",
+    `<form action="${ROOT}confirm?r=${nonce}&amp;t=${token}" method="post"><button type="submit">Confirm subscription</button></form>`
+  );
+  if (request.headers.get("Origin") !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site") return unavailable();
+  const row = await db.prepare(ROWS + CONSENT + " WHERE n.nonce=? AND n.confirmed_at IS NULL AND n.expires_at>?").bind(nonce, now).first();
+  if (!row || !secureEqual(await signedToken(env2, "confirm", row), token)) return unavailable();
+  const confirmationId = randomHex(32);
+  const unsubscribeHash = await hashNewsletterToken(await signedToken(env2, "unsubscribe", row));
+  const results = await db.batch([
+    db.prepare(`UPDATE newsletter_consent SET confirmed_at=?,confirmation_id=?
+      WHERE nonce=? AND confirmed_at IS NULL AND expires_at>? AND EXISTS
+       (SELECT 1 FROM users u WHERE u.id=newsletter_consent.user_id AND lower(u.email)=newsletter_consent.email AND u.account_status='enabled')`).bind(now, confirmationId, nonce, now),
+    db.prepare(`INSERT INTO newsletter_subscriptions(email,unsubscribe_token_hash,subscribed_at,unsubscribed_at)
+      SELECT email,?,confirmed_at,NULL FROM newsletter_consent WHERE confirmation_id=?
+      ON CONFLICT(email) DO UPDATE SET unsubscribe_token_hash=excluded.unsubscribe_token_hash,
+        subscribed_at=excluded.subscribed_at,unsubscribed_at=NULL`).bind(unsubscribeHash, confirmationId)
+  ]);
+  if (!results[1]?.meta?.changes) return unavailable();
+  return confirmPage("Subscription confirmed", "You\u2019re subscribed to PlexPoint Weekly. A separate rollout switch controls when weekly emails begin.");
+}
+async function audience(request, env2, db, now) {
+  const secret = env2.NEWSLETTER_AUDIENCE_TOKEN ?? "";
+  const provided = (request.headers.get("Authorization") ?? "").match(/^Bearer ([0-9a-f]{64})$/)?.[1] ?? "";
+  if (!HEX.test(secret) || !HEX.test(env2.NEWSLETTER_TOKEN_KEY ?? "") || secret === env2.NEWSLETTER_TOKEN_KEY) {
+    throw endpointError(503, "Newsletter audience export is not configured.");
+  }
+  if (!provided || !secureEqual(await digest(provided), await digest(secret))) throw endpointError(401, "Valid sender credentials are required.");
+  const url = new URL(request.url);
+  const kind = url.searchParams.get("kind") ?? "weekly";
+  const after = url.searchParams.get("after") ?? "";
+  const only = url.searchParams.get("id") ?? "";
+  if (!["weekly", "verification"].includes(kind) || after && !HEX.test(after) || only && !HEX.test(only) || only && after) {
+    throw endpointError(400, "Invalid audience query.");
+  }
+  const verification = kind === "verification";
+  if (verification && !canEnroll(env2)) return json2({ recipients: [], next: null });
+  const comparator = only ? "n.nonce=?" : "n.nonce>?";
+  const sql = ROWS + (verification ? "" : ",s.unsubscribe_token_hash") + (verification ? CONSENT : ACTIVE) + " WHERE " + comparator + (verification ? " AND n.confirmed_at IS NULL AND n.expires_at>?" : " AND n.confirmed_at IS NOT NULL") + " ORDER BY n.nonce LIMIT 101";
+  const rows = (await db.prepare(sql).bind(...verification ? [only || after, now] : [only || after]).all()).results;
+  const recipients = await Promise.all(rows.slice(0, 100).map(async (row) => {
+    const type = verification ? "confirm" : "unsubscribe";
+    const token = await signedToken(env2, type, row);
+    if (!verification && !secureEqual(await hashNewsletterToken(token), row.unsubscribe_token_hash)) {
+      throw endpointError(503, "A newsletter token could not be verified.");
+    }
+    if (!isEligibleEmail(row.email)) throw endpointError(503, "A newsletter address is invalid.");
+    const link = "https://plexpoint.uk" + ROOT + type + "?" + (verification ? "r=" + row.nonce + "&" : "") + "t=" + token;
+    return verification ? { id: row.nonce, email: row.email, expiresAt: row.expires_at, confirmationUrl: link } : { id: row.nonce, email: row.email, unsubscribeUrl: link };
+  }));
+  return json2({ recipients, next: rows.length > 100 ? rows[99].nonce : null });
+}
+async function newsletterAudienceResponse(request, env2, action, now = Date.now()) {
+  try {
+    const url = new URL(request.url);
+    if (url.protocol !== "https:" && !["localhost", "127.0.0.1"].includes(url.hostname)) throw endpointError(400, "Newsletter access requires HTTPS.");
+    if (!env2.PORTAL_DB) throw endpointError(503, "Newsletter is not configured.");
+    const db = env2.PORTAL_DB;
+    if (action === "preferences") return await preferences(request, env2, db, now);
+    if (action === "confirm") return await confirmation(request, env2, db, now);
+    if (!["audience", "summary"].includes(action)) throw endpointError(404, "Not found.");
+    if (request.method !== "GET") return json2({ message: "Method not allowed." }, 405, { Allow: "GET" });
+    if (action === "audience") return await audience(request, env2, db, now);
+    if (request.headers.get("X-PlexPoint-Manager-Session") || request.headers.get("Sec-Fetch-Site") === "cross-site" || request.headers.get("Origin") && request.headers.get("Origin") !== url.origin) throw endpointError(403, "Administrator access is required.");
+    const user = await sessionUser(db, request, now);
+    if (!user || !isAdminEmail(user.email)) throw endpointError(403, "Administrator access is required.");
+    const result = await db.batch([
+      db.prepare("SELECT COUNT(*) AS count" + ACTIVE + " WHERE n.confirmed_at IS NOT NULL"),
+      db.prepare("SELECT COUNT(*) AS count" + CONSENT + " WHERE n.confirmed_at IS NULL AND n.expires_at>?").bind(now)
+    ]);
+    return json2({
+      active: result[0].results[0].count,
+      pending: result[1].results[0].count,
+      enrollmentOpen: canEnroll(env2)
+    });
+  } catch (e) {
+    if (e instanceof AuthError) return json2({ message: e.message }, e.status);
+    return json2({ message: "Newsletter preferences are unavailable." }, 503);
+  }
+}
+var CONSENT_VERSION, CHALLENGE_TTL, HEX, TOKEN2, EMAIL, ROOT, encoder2, CONSENT, ACTIVE, ROWS;
+var init_newsletter_audience = __esm({
+  "../shared/portal/newsletter-audience.js"() {
+    init_functionsRoutes_0_30291958084031445();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
-    init_referrals();
+    init_auth();
+    init_newsletter();
+    CONSENT_VERSION = 1;
+    CHALLENGE_TTL = 48 * 60 * 60 * 1e3;
+    HEX = /^[0-9a-f]{64}$/;
+    TOKEN2 = /^[A-Za-z0-9_-]{43}$/;
+    EMAIL = /^[^\s@\x00-\x1f\x7f]+@[^\s@\x00-\x1f\x7f]+\.[^\s@\x00-\x1f\x7f]+$/;
+    ROOT = "/api/newsletter/";
+    encoder2 = new TextEncoder();
+    __name(endpointError, "endpointError");
+    __name(json2, "json");
+    __name(secureEqual, "secureEqual");
+    __name(canEnroll, "canEnroll");
+    __name(isEligibleEmail, "isEligibleEmail");
+    __name(signedToken, "signedToken");
+    __name(confirmPage, "confirmPage");
+    CONSENT = ` FROM newsletter_consent n JOIN users u ON u.id=n.user_id
+  AND lower(u.email)=n.email AND u.account_status='enabled' `;
+    ACTIVE = CONSENT + ` JOIN newsletter_subscriptions s ON s.email=n.email
+  AND s.subscribed_at=n.confirmed_at AND s.unsubscribed_at IS NULL `;
+    ROWS = "SELECT n.user_id,n.email,n.nonce,n.requested_at,n.expires_at";
+    __name(preferences, "preferences");
+    __name(confirmation, "confirmation");
+    __name(audience, "audience");
+    __name(newsletterAudienceResponse, "newsletterAudienceResponse");
+  }
+});
+
+// api/newsletter/[action].js
+async function onRequest14({ request, env: env2, params }) {
+  return newsletterAudienceResponse(request, env2, params.action);
+}
+var init_action3 = __esm({
+  "api/newsletter/[action].js"() {
+    init_functionsRoutes_0_30291958084031445();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_newsletter_audience();
     __name(onRequest14, "onRequest");
   }
 });
 
-// ../.wrangler/tmp/pages-53KAMu/functionsRoutes-0.5636817772993992.mjs
+// join/[code].js
+async function onRequest15({ request, env: env2, params }) {
+  return referralLandingResponse(request, env2, params.code);
+}
+var init_code = __esm({
+  "join/[code].js"() {
+    init_functionsRoutes_0_30291958084031445();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_referrals();
+    __name(onRequest15, "onRequest");
+  }
+});
+
+// ../.wrangler/tmp/pages-WyDCZx/functionsRoutes-0.30291958084031445.mjs
 var routes;
-var init_functionsRoutes_0_5636817772993992 = __esm({
-  "../.wrangler/tmp/pages-53KAMu/functionsRoutes-0.5636817772993992.mjs"() {
+var init_functionsRoutes_0_30291958084031445 = __esm({
+  "../.wrangler/tmp/pages-WyDCZx/functionsRoutes-0.30291958084031445.mjs"() {
     init_billing2();
     init_overseerr_users();
     init_referrals2();
@@ -7535,6 +7755,7 @@ var init_functionsRoutes_0_5636817772993992 = __esm({
     init_billing3();
     init_referrals3();
     init_requests();
+    init_action3();
     init_code();
     routes = [
       {
@@ -7713,24 +7934,31 @@ var init_functionsRoutes_0_5636817772993992 = __esm({
         modules: [onRequest13]
       },
       {
+        routePath: "/api/newsletter/:action",
+        mountPath: "/api/newsletter",
+        method: "",
+        middlewares: [],
+        modules: [onRequest14]
+      },
+      {
         routePath: "/join/:code",
         mountPath: "/join",
         method: "",
         middlewares: [],
-        modules: [onRequest14]
+        modules: [onRequest15]
       }
     ];
   }
 });
 
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/templates/pages-template-worker.ts
-init_functionsRoutes_0_5636817772993992();
+init_functionsRoutes_0_30291958084031445();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
 init_performance2();
 
 // ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/path-to-regexp/dist.es2015/index.js
-init_functionsRoutes_0_5636817772993992();
+init_functionsRoutes_0_30291958084031445();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
 init_performance2();
