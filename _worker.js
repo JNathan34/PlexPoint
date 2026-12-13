@@ -37,7 +37,7 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// ../node_modules/unenv/dist/runtime/_internal/utils.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/_internal/utils.mjs
 // @__NO_SIDE_EFFECTS__
 function createNotImplementedError(name) {
   return new Error(`[unenv] ${name} is not implemented yet!`);
@@ -59,8 +59,8 @@ function notImplementedClass(name) {
   };
 }
 var init_utils = __esm({
-  "../node_modules/unenv/dist/runtime/_internal/utils.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/_internal/utils.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -70,11 +70,11 @@ var init_utils = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs
 var _timeOrigin, _performanceNow, nodeTiming, PerformanceEntry, PerformanceMark, PerformanceMeasure, PerformanceResourceTiming, PerformanceObserverEntryList, Performance, PerformanceObserver, performance;
 var init_performance = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/perf_hooks/performance.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -318,10 +318,10 @@ var init_performance = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/perf_hooks.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/perf_hooks.mjs
 var init_perf_hooks = __esm({
-  "../node_modules/unenv/dist/runtime/node/perf_hooks.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/perf_hooks.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -329,9 +329,9 @@ var init_perf_hooks = __esm({
   }
 });
 
-// ../node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs
 var init_performance2 = __esm({
-  "../node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs"() {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/polyfill/performance.mjs"() {
     init_perf_hooks();
     if (!("__unenv__" in performance)) {
       const proto = Performance.prototype;
@@ -355,11 +355,11 @@ var init_performance2 = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/mock/noop.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/mock/noop.mjs
 var noop_default;
 var init_noop = __esm({
-  "../node_modules/unenv/dist/runtime/mock/noop.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/mock/noop.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -368,12 +368,12 @@ var init_noop = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/console.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/console.mjs
 import { Writable } from "node:stream";
 var _console, _ignoreErrors, _stderr, _stdout, log, info, trace, debug, table, error, warn, createTask, clear, count, countReset, dir, dirxml, group, groupEnd, groupCollapsed, profile, profileEnd, time, timeEnd, timeLog, timeStamp, Console, _times, _stdoutErrorHandler, _stderrErrorHandler;
 var init_console = __esm({
-  "../node_modules/unenv/dist/runtime/node/console.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/console.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -412,11 +412,11 @@ var init_console = __esm({
   }
 });
 
-// ../node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs
 var workerdConsole, assert, clear2, context, count2, countReset2, createTask2, debug2, dir2, dirxml2, error2, group2, groupCollapsed2, groupEnd2, info2, log2, profile2, profileEnd2, table2, time2, timeEnd2, timeLog2, timeStamp2, trace2, warn2, console_default;
 var init_console2 = __esm({
-  "../node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/console.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -467,19 +467,19 @@ var init_console2 = __esm({
   }
 });
 
-// ../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console
 var init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console = __esm({
-  "../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console"() {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-console"() {
     init_console2();
     globalThis.console = console_default;
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs
 var hrtime;
 var init_hrtime = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/hrtime.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -503,11 +503,11 @@ var init_hrtime = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs
 var ReadStream;
 var init_read_stream = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/read-stream.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -529,11 +529,11 @@ var init_read_stream = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs
 var WriteStream;
 var init_write_stream = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/tty/write-stream.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -588,10 +588,10 @@ var init_write_stream = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/tty.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/tty.mjs
 var init_tty = __esm({
-  "../node_modules/unenv/dist/runtime/node/tty.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/tty.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -600,11 +600,11 @@ var init_tty = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs
 var NODE_VERSION;
 var init_node_version = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/node-version.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -612,12 +612,12 @@ var init_node_version = __esm({
   }
 });
 
-// ../node_modules/unenv/dist/runtime/node/internal/process/process.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/process.mjs
 import { EventEmitter } from "node:events";
 var Process;
 var init_process = __esm({
-  "../node_modules/unenv/dist/runtime/node/internal/process/process.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/unenv/dist/runtime/node/internal/process/process.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -860,11 +860,11 @@ var init_process = __esm({
   }
 });
 
-// ../node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs
 var globalProcess, getBuiltinModule, workerdProcess, unenvProcess, exit, features, platform, _channel, _debugEnd, _debugProcess, _disconnect, _events, _eventsCount, _exiting, _fatalException, _getActiveHandles, _getActiveRequests, _handleQueue, _kill, _linkedBinding, _maxListeners, _pendingMessage, _preload_modules, _rawDebug, _send, _startProfilerIdleNotifier, _stopProfilerIdleNotifier, _tickCallback, abort, addListener, allowedNodeEnvironmentFlags, arch, argv, argv0, assert2, availableMemory, binding, channel, chdir, config, connected, constrainedMemory, cpuUsage, cwd, debugPort, disconnect, dlopen, domain, emit, emitWarning, env, eventNames, execArgv, execPath, exitCode, finalization, getActiveResourcesInfo, getegid, geteuid, getgid, getgroups, getMaxListeners, getuid, hasUncaughtExceptionCaptureCallback, hrtime3, initgroups, kill, listenerCount, listeners, loadEnvFile, mainModule, memoryUsage, moduleLoadList, nextTick, off, on, once, openStdin, permission, pid, ppid, prependListener, prependOnceListener, rawListeners, reallyExit, ref, release, removeAllListeners, removeListener, report, resourceUsage, send, setegid, seteuid, setgid, setgroups, setMaxListeners, setSourceMapsEnabled, setuid, setUncaughtExceptionCaptureCallback, sourceMapsEnabled, stderr, stdin, stdout, throwDeprecation, title, traceDeprecation, umask, unref, uptime, version, versions, _process, process_default;
 var init_process2 = __esm({
-  "../node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs"() {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/@cloudflare/unenv-preset/dist/runtime/node/process.mjs"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1101,9 +1101,9 @@ var init_process2 = __esm({
   }
 });
 
-// ../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process
 var init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process = __esm({
-  "../node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process"() {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/_virtual_unenv_global_polyfill-@cloudflare-unenv-preset-node-process"() {
     init_process2();
     globalThis.process = process_default;
   }
@@ -1143,7 +1143,7 @@ async function newAccountReferralStatements(db, request, user, now) {
 var REFERRAL_COOKIE_SECONDS;
 var init_referral_core = __esm({
   "../shared/portal/referral-core.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1421,7 +1421,7 @@ async function authResponse(request, env2, action) {
 var SESSION_SECONDS, MANAGER_SESSION_MS, ITERATIONS, WINDOW_MS, ADMIN_EMAIL, SIMPLY_PAY_MANAGER_ORIGINS, encoder, hex, randomHex, digest, AuthError;
 var init_auth = __esm({
   "../shared/portal/auth.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -1571,8 +1571,8 @@ async function findOverseerrUser(config2, account, fetcher) {
     if (plexMatch) return plexMatch;
   }
   if (!plexId) return emailMatch || usernameMatch;
-  for (let page = 0; page < MAX_USER_PAGES; page++) {
-    const skip = page * USER_PAGE_SIZE;
+  for (let page2 = 0; page2 < MAX_USER_PAGES; page2++) {
+    const skip = page2 * USER_PAGE_SIZE;
     const payload = await overseerrJson(
       config2,
       "user",
@@ -1925,7 +1925,7 @@ async function avatarResponse(request, env2, fetcher = fetch) {
 var DEFAULT_OVERSEERR_URL, MAX_JSON_BYTES, MAX_AVATAR_BYTES, USER_PAGE_SIZE, MAX_USER_PAGES, normalized;
 var init_overseerr = __esm({
   "../shared/portal/overseerr.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -2324,7 +2324,7 @@ async function referralLandingResponse(request, env2, code) {
 var WHATSAPP_NUMBER, MAX_REFERRALS, REWARDS;
 var init_referrals = __esm({
   "../shared/portal/referrals.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3151,7 +3151,7 @@ async function adminBillingResponse(request, env2) {
 var DAY_MS, ACCESS_STATUSES, PAYMENT_METHODS, DEMO_CUSTOMERS, DEMO_EMAIL_DOMAINS;
 var init_billing = __esm({
   "../shared/portal/billing.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3253,7 +3253,7 @@ async function onRequest({ request, env: env2 }) {
 }
 var init_billing2 = __esm({
   "api/portal/admin/billing.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3277,8 +3277,8 @@ function importableUser(value) {
 }
 async function allOverseerrUsers(config2, fetcher) {
   const entries = [];
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const skip = page * PAGE_SIZE;
+  for (let page2 = 0; page2 < MAX_PAGES; page2 += 1) {
+    const skip = page2 * PAGE_SIZE;
     const payload = await overseerrJson(config2, "user", { take: PAGE_SIZE, skip, sort: "created" }, fetcher);
     const results = Array.isArray(payload.results) ? payload.results : [];
     entries.push(...results);
@@ -3357,7 +3357,7 @@ async function adminOverseerrUsersResponse(request, env2, fetcher = fetch) {
 var PAGE_SIZE, MAX_PAGES, emailPattern;
 var init_admin_overseerr = __esm({
   "../shared/portal/admin-overseerr.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3381,7 +3381,7 @@ async function onRequest2({ request, env: env2 }) {
 }
 var init_overseerr_users = __esm({
   "api/portal/admin/overseerr-users.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3396,7 +3396,7 @@ async function onRequest3({ request, env: env2 }) {
 }
 var init_referrals2 = __esm({
   "api/portal/admin/referrals.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3411,7 +3411,7 @@ async function onRequest4({ request, env: env2 }) {
 }
 var init_request_credits = __esm({
   "api/portal/admin/request-credits.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3541,7 +3541,7 @@ async function adminUsersResponse(request, env2) {
 }
 var init_admin = __esm({
   "../shared/portal/admin.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3558,7 +3558,7 @@ async function onRequest5({ request, env: env2 }) {
 }
 var init_users = __esm({
   "api/portal/admin/users.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3573,7 +3573,7 @@ async function onRequest6({ request, env: env2, params }) {
 }
 var init_action = __esm({
   "api/portal/auth/[action].js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3813,7 +3813,7 @@ async function plexAuthResponse(request, env2, action, fetcher = fetch) {
 var MAX_AGE;
 var init_plex_auth = __esm({
   "../shared/portal/plex-auth.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3840,7 +3840,7 @@ async function onRequest7({ request, env: env2, params }) {
 }
 var init_action2 = __esm({
   "api/portal/plex/[action].js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3849,11 +3849,11 @@ var init_action2 = __esm({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/util.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/util.js
 var require_util = __commonJS({
-  "../node_modules/fast-xml-parser/src/util.js"(exports) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/util.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -3927,11 +3927,11 @@ var require_util = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/validator.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/validator.js
 var require_validator = __commonJS({
-  "../node_modules/fast-xml-parser/src/validator.js"(exports) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/validator.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4255,10 +4255,10 @@ var require_validator = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js
 var require_OptionsBuilder = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"(exports) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OptionsBuilder.js"(exports) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4387,11 +4387,11 @@ var require_OptionsBuilder = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js
 var require_xmlNode = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"(exports, module) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/xmlNode.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4421,10 +4421,10 @@ var require_xmlNode = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
 var require_DocTypeReader = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"(exports, module) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js"(exports, module) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4718,10 +4718,10 @@ var require_DocTypeReader = __commonJS({
   }
 });
 
-// ../node_modules/strnum/strnum.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/strnum/strnum.js
 var require_strnum = __commonJS({
-  "../node_modules/strnum/strnum.js"(exports, module) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/strnum/strnum.js"(exports, module) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4813,10 +4813,10 @@ var require_strnum = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/ignoreAttributes.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/ignoreAttributes.js
 var require_ignoreAttributes = __commonJS({
-  "../node_modules/fast-xml-parser/src/ignoreAttributes.js"(exports, module) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/ignoreAttributes.js"(exports, module) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -4843,11 +4843,11 @@ var require_ignoreAttributes = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js
 var require_OrderedObjParser = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"(exports, module) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/OrderedObjParser.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5469,11 +5469,11 @@ var require_OrderedObjParser = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/node2json.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/node2json.js
 var require_node2json = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/node2json.js"(exports) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/node2json.js"(exports) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5565,10 +5565,10 @@ var require_node2json = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js
 var require_XMLParser = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"(exports, module) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlparser/XMLParser.js"(exports, module) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5630,10 +5630,10 @@ var require_XMLParser = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js
 var require_orderedJs2Xml = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js"(exports, module) {
-    init_functionsRoutes_0_07817872201497922();
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/orderedJs2Xml.js"(exports, module) {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -5773,11 +5773,11 @@ var require_orderedJs2Xml = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js
 var require_json2xml = __commonJS({
-  "../node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"(exports, module) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/xmlbuilder/json2xml.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6027,11 +6027,11 @@ var require_json2xml = __commonJS({
   }
 });
 
-// ../node_modules/fast-xml-parser/src/fxp.js
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/fxp.js
 var require_fxp = __commonJS({
-  "../node_modules/fast-xml-parser/src/fxp.js"(exports, module) {
+  "../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/fast-xml-parser/src/fxp.js"(exports, module) {
     "use strict";
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6525,7 +6525,7 @@ async function getFeaturedCollection(env2, options = {}) {
 var import_fast_xml_parser, parser, cache, DEFAULT_PLEX_FETCH_TIMEOUT_MS, DEFAULT_LIBRARY_TITLES;
 var init_plex_client = __esm({
   "../shared/plex-client.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6645,7 +6645,7 @@ async function cachedJson(context2, options) {
 var PLEX_API_CACHE_VERSION;
 var init_pages = __esm({
   "_lib/pages.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6673,7 +6673,7 @@ async function onRequestGet(context2) {
 }
 var init_anime_movies = __esm({
   "api/plex/anime-movies.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6698,7 +6698,7 @@ async function onRequestGet2(context2) {
 }
 var init_anime_shows = __esm({
   "api/plex/anime-shows.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6721,7 +6721,7 @@ async function onRequestGet3(context2) {
 }
 var init_collections = __esm({
   "api/plex/collections.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6742,7 +6742,7 @@ async function onRequestGet4(context2) {
 }
 var init_counts = __esm({
   "api/plex/counts.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6773,7 +6773,7 @@ async function onRequestGet5(context2) {
 }
 var init_featured_collection = __esm({
   "api/plex/featured-collection.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6826,7 +6826,7 @@ async function onRequestGet6(context2) {
 }
 var init_image = __esm({
   "api/plex/image.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6851,7 +6851,7 @@ async function onRequestGet7(context2) {
 }
 var init_movies = __esm({
   "api/plex/movies.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6872,7 +6872,7 @@ async function onRequestGet8(context2) {
 }
 var init_sections = __esm({
   "api/plex/sections.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6897,7 +6897,7 @@ async function onRequestGet9(context2) {
 }
 var init_shows = __esm({
   "api/plex/shows.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6961,7 +6961,7 @@ async function onRequestGet10(context2) {
 }
 var init_status = __esm({
   "api/plex/status.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -6990,7 +6990,7 @@ async function onRequestGet11(context2) {
 }
 var init_top_rated = __esm({
   "api/plex/top-rated.ts"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7004,7 +7004,7 @@ var init_top_rated = __esm({
 var defaultLinks, defaultArticles;
 var init_portal_content = __esm({
   "../assets/portal-content.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7096,7 +7096,7 @@ function normalizeContent(content) {
 }
 var init_portal_utils = __esm({
   "../assets/portal-utils.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7132,7 +7132,7 @@ async function publicContentResponse(env2) {
 var publicContentQueries;
 var init_content = __esm({
   "../shared/portal/content.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7153,12 +7153,125 @@ async function onRequestGet12(context2) {
 }
 var init_content2 = __esm({
   "api/portal/content.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
     init_content();
     __name(onRequestGet12, "onRequestGet");
+  }
+});
+
+// ../shared/portal/newsletter.js
+async function hashNewsletterToken(token) {
+  const digest2 = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return Array.from(new Uint8Array(digest2), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+function page(title2, content, status = 200, extra = {}) {
+  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><html lang="en"><title>${title2} | PlexPoint</title><style>html{color-scheme:light dark}body{font:16px/1.55 system-ui;margin:0;padding:32px;color:CanvasText;background:Canvas}main{max-width:480px;margin:10vh auto;padding:28px;border:1px solid GrayText;border-radius:18px}small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.14em}h1{line-height:1.18}button{border:0;border-radius:10px;font:inherit;font-weight:700;padding:12px 16px;background:#ffc183;color:#23190f;cursor:pointer}a{color:LinkText}</style><main><small>PlexPoint Weekly</small><h1>${title2}</h1>${content}</main></html>`, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store, private",
+      "Content-Security-Policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow, noarchive",
+      ...extra
+    }
+  });
+}
+async function unsubscribeResponse(request, env2) {
+  if (!["GET", "HEAD", "POST"].includes(request.method)) {
+    return page("Method not allowed", "", 405, { Allow: "GET, HEAD, POST" });
+  }
+  const params = new URL(request.url).searchParams;
+  if (params.has("preview")) {
+    if (params.getAll("preview").length !== 1 || params.get("preview") !== "1" || params.has("t")) {
+      return page("This preview link isn\u2019t valid", "", 400);
+    }
+    if (request.method === "POST") {
+      return page("Preview complete", '<p>This was a demo. You haven\u2019t been unsubscribed or enrolled, and no preferences were changed.</p><a href="/">Back to PlexPoint</a>');
+    }
+    const response = page("Unsubscribe preview", `<p>This shows how an unsubscribe link works. No newsletter subscription is linked to this preview.</p><form method="post" action="${PATH}?preview=1"><button type="submit">Try unsubscribe</button></form>`);
+    if (request.method === "HEAD") return new Response(null, { status: response.status, headers: response.headers });
+    return response;
+  }
+  const token = params.get("t") ?? "";
+  if (params.getAll("t").length !== 1 || !TOKEN.test(token)) {
+    return page("This link isn\u2019t valid", "<p>Use the Unsubscribe link from your PlexPoint Weekly email.</p>", 400);
+  }
+  if (request.method === "GET" || request.method === "HEAD") {
+    const response = page("Unsubscribe from PlexPoint Weekly?", `<p>This only stops the weekly newsletter. Your Plex account and membership won\u2019t change.</p><form method="post" action="${PATH}?t=${token}"><input type="hidden" name="${OPTION}" value="One-Click"><button type="submit">Unsubscribe</button></form>`);
+    if (request.method === "HEAD") return new Response(null, { status: response.status, headers: response.headers });
+    return response;
+  }
+  if (!/^(application\/x-www-form-urlencoded|multipart\/form-data)(?:;|$)/i.test(request.headers.get("content-type") || "")) {
+    return page("Invalid request", "<p>Please use the button in the email.</p>", 400);
+  }
+  const reader = request.body?.getReader();
+  if (!reader) return page("Invalid request", "", 400);
+  let size = 0;
+  const chunks = [];
+  for (; ; ) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 4096) {
+      await reader.cancel();
+      return page("Request too large", "", 413);
+    }
+    chunks.push(value);
+  }
+  let form;
+  try {
+    form = await new Response(new Blob(chunks), {
+      headers: { "content-type": request.headers.get("content-type") }
+    }).formData();
+  } catch {
+    return page("Invalid request", "", 400);
+  }
+  if (form.getAll(OPTION).length !== 1 || form.get(OPTION) !== "One-Click") {
+    return page("Invalid request", "<p>Please use the button in the email.</p>", 400);
+  }
+  try {
+    const hash = await hashNewsletterToken(token);
+    await env2.PORTAL_DB.prepare(
+      "UPDATE newsletter_subscriptions SET unsubscribed_at = MAX(subscribed_at, ?1) WHERE unsubscribe_token_hash = ?2 AND unsubscribed_at IS NULL"
+    ).bind(Date.now(), hash).run();
+  } catch {
+    return page("Couldn\u2019t update your preference", "<p>Please try the link again later. We can\u2019t confirm that you\u2019ve been unsubscribed.</p>", 503);
+  }
+  return page("Unsubscribe request processed", '<p>If this link belongs to an active subscription, it has been removed from PlexPoint Weekly. Your membership is unchanged.</p><a href="/">Back to PlexPoint</a>');
+}
+var TOKEN, PATH, OPTION;
+var init_newsletter = __esm({
+  "../shared/portal/newsletter.js"() {
+    init_functionsRoutes_0_5636817772993992();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    TOKEN = /^[A-Za-z0-9_-]{43}$/;
+    PATH = "/api/newsletter/unsubscribe";
+    OPTION = "List-Unsubscribe";
+    __name(hashNewsletterToken, "hashNewsletterToken");
+    __name(page, "page");
+    __name(unsubscribeResponse, "unsubscribeResponse");
+  }
+});
+
+// api/newsletter/unsubscribe.js
+async function onRequest8({ request, env: env2 }) {
+  return unsubscribeResponse(request, env2);
+}
+var init_unsubscribe = __esm({
+  "api/newsletter/unsubscribe.js"() {
+    init_functionsRoutes_0_5636817772993992();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_newsletter();
+    __name(onRequest8, "onRequest");
   }
 });
 
@@ -7282,7 +7395,7 @@ async function activityResponse(request, env2, fetcher = fetch) {
 var DEFAULT_TAUTULLI_URL, ACTIVITY_RANGE, ACTIVITY_LABEL, count3, normalized2;
 var init_activity = __esm({
   "../shared/portal/activity.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
@@ -7304,99 +7417,99 @@ var init_activity = __esm({
 });
 
 // api/portal/activity.js
-async function onRequest8({ request, env: env2 }) {
+async function onRequest9({ request, env: env2 }) {
   return activityResponse(request, env2);
 }
 var init_activity2 = __esm({
   "api/portal/activity.js"() {
-    init_functionsRoutes_0_07817872201497922();
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
     init_activity();
-    __name(onRequest8, "onRequest");
-  }
-});
-
-// api/portal/avatar.js
-async function onRequest9({ request, env: env2 }) {
-  return avatarResponse(request, env2);
-}
-var init_avatar = __esm({
-  "api/portal/avatar.js"() {
-    init_functionsRoutes_0_07817872201497922();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_overseerr();
     __name(onRequest9, "onRequest");
   }
 });
 
-// api/portal/billing.js
+// api/portal/avatar.js
 async function onRequest10({ request, env: env2 }) {
-  return billingResponse(request, env2);
+  return avatarResponse(request, env2);
 }
-var init_billing3 = __esm({
-  "api/portal/billing.js"() {
-    init_functionsRoutes_0_07817872201497922();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_billing();
-    __name(onRequest10, "onRequest");
-  }
-});
-
-// api/portal/referrals.js
-async function onRequest11({ request, env: env2 }) {
-  return referralsResponse(request, env2);
-}
-var init_referrals3 = __esm({
-  "api/portal/referrals.js"() {
-    init_functionsRoutes_0_07817872201497922();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
-    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
-    init_performance2();
-    init_referrals();
-    __name(onRequest11, "onRequest");
-  }
-});
-
-// api/portal/requests.js
-async function onRequest12({ request, env: env2 }) {
-  return requestsResponse(request, env2);
-}
-var init_requests = __esm({
-  "api/portal/requests.js"() {
-    init_functionsRoutes_0_07817872201497922();
+var init_avatar = __esm({
+  "api/portal/avatar.js"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
     init_overseerr();
-    __name(onRequest12, "onRequest");
+    __name(onRequest10, "onRequest");
   }
 });
 
-// join/[code].js
-async function onRequest13({ request, env: env2, params }) {
-  return referralLandingResponse(request, env2, params.code);
+// api/portal/billing.js
+async function onRequest11({ request, env: env2 }) {
+  return billingResponse(request, env2);
 }
-var init_code = __esm({
-  "join/[code].js"() {
-    init_functionsRoutes_0_07817872201497922();
+var init_billing3 = __esm({
+  "api/portal/billing.js"() {
+    init_functionsRoutes_0_5636817772993992();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_billing();
+    __name(onRequest11, "onRequest");
+  }
+});
+
+// api/portal/referrals.js
+async function onRequest12({ request, env: env2 }) {
+  return referralsResponse(request, env2);
+}
+var init_referrals3 = __esm({
+  "api/portal/referrals.js"() {
+    init_functionsRoutes_0_5636817772993992();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
     init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
     init_performance2();
     init_referrals();
+    __name(onRequest12, "onRequest");
+  }
+});
+
+// api/portal/requests.js
+async function onRequest13({ request, env: env2 }) {
+  return requestsResponse(request, env2);
+}
+var init_requests = __esm({
+  "api/portal/requests.js"() {
+    init_functionsRoutes_0_5636817772993992();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_overseerr();
     __name(onRequest13, "onRequest");
   }
 });
 
-// ../.wrangler/tmp/pages-TlqoYh/functionsRoutes-0.07817872201497922.mjs
+// join/[code].js
+async function onRequest14({ request, env: env2, params }) {
+  return referralLandingResponse(request, env2, params.code);
+}
+var init_code = __esm({
+  "join/[code].js"() {
+    init_functionsRoutes_0_5636817772993992();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
+    init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
+    init_performance2();
+    init_referrals();
+    __name(onRequest14, "onRequest");
+  }
+});
+
+// ../.wrangler/tmp/pages-53KAMu/functionsRoutes-0.5636817772993992.mjs
 var routes;
-var init_functionsRoutes_0_07817872201497922 = __esm({
-  "../.wrangler/tmp/pages-TlqoYh/functionsRoutes-0.07817872201497922.mjs"() {
+var init_functionsRoutes_0_5636817772993992 = __esm({
+  "../.wrangler/tmp/pages-53KAMu/functionsRoutes-0.5636817772993992.mjs"() {
     init_billing2();
     init_overseerr_users();
     init_referrals2();
@@ -7416,6 +7529,7 @@ var init_functionsRoutes_0_07817872201497922 = __esm({
     init_status();
     init_top_rated();
     init_content2();
+    init_unsubscribe();
     init_activity2();
     init_avatar();
     init_billing3();
@@ -7557,59 +7671,66 @@ var init_functionsRoutes_0_07817872201497922 = __esm({
         modules: [onRequestGet12]
       },
       {
-        routePath: "/api/portal/activity",
-        mountPath: "/api/portal",
+        routePath: "/api/newsletter/unsubscribe",
+        mountPath: "/api/newsletter",
         method: "",
         middlewares: [],
         modules: [onRequest8]
       },
       {
-        routePath: "/api/portal/avatar",
+        routePath: "/api/portal/activity",
         mountPath: "/api/portal",
         method: "",
         middlewares: [],
         modules: [onRequest9]
       },
       {
-        routePath: "/api/portal/billing",
+        routePath: "/api/portal/avatar",
         mountPath: "/api/portal",
         method: "",
         middlewares: [],
         modules: [onRequest10]
       },
       {
-        routePath: "/api/portal/referrals",
+        routePath: "/api/portal/billing",
         mountPath: "/api/portal",
         method: "",
         middlewares: [],
         modules: [onRequest11]
       },
       {
-        routePath: "/api/portal/requests",
+        routePath: "/api/portal/referrals",
         mountPath: "/api/portal",
         method: "",
         middlewares: [],
         modules: [onRequest12]
       },
       {
+        routePath: "/api/portal/requests",
+        mountPath: "/api/portal",
+        method: "",
+        middlewares: [],
+        modules: [onRequest13]
+      },
+      {
         routePath: "/join/:code",
         mountPath: "/join",
         method: "",
         middlewares: [],
-        modules: [onRequest13]
+        modules: [onRequest14]
       }
     ];
   }
 });
 
-// ../node_modules/wrangler/templates/pages-template-worker.ts
-init_functionsRoutes_0_07817872201497922();
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/templates/pages-template-worker.ts
+init_functionsRoutes_0_5636817772993992();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
 init_performance2();
 
-// ../node_modules/path-to-regexp/dist.es2015/index.js
-init_functionsRoutes_0_07817872201497922();
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/path-to-regexp/dist.es2015/index.js
+init_functionsRoutes_0_5636817772993992();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_process();
 init_virtual_unenv_global_polyfill_cloudflare_unenv_preset_node_console();
 init_performance2();
@@ -7938,7 +8059,7 @@ function pathToRegexp(path, keys, options) {
 }
 __name(pathToRegexp, "pathToRegexp");
 
-// ../node_modules/wrangler/templates/pages-template-worker.ts
+// ../../../workspace/scratch/6987f09b53cd/pricing-repo/node_modules/wrangler/templates/pages-template-worker.ts
 var escapeRegex = /[.+?^${}()|[\]\\]/g;
 function* executeRequest(request) {
   const requestPath = new URL(request.url).pathname;
