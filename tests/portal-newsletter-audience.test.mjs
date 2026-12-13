@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { newsletterAudienceResponse } from '../shared/portal/newsletter-audience.js';
 import { unsubscribeResponse } from '../shared/portal/newsletter.js';
-import { digest } from '../shared/portal/auth.js';
+import { digest, ADMIN_EMAIL } from '../shared/portal/auth.js';
 
 const host='https://plexpoint.uk', root='/api/newsletter/', now=1750000000000;
 const key='f'.repeat(64), secret='a'.repeat(64), session='b'.repeat(64), other='c'.repeat(64);
@@ -103,4 +103,31 @@ test('pending cancellation and address change block queued confirmation before t
   db.prepare('UPDATE users SET email=? WHERE id=?').run('replacement@example.test','u');
   assert.deepEqual(await (await call('audience',{auth:secret,query:'?kind=verification&id='+v.id})).json(),{recipients:[],next:null});
   assert.equal((await call('confirm',{method:'POST',query:new URL(v.confirmationUrl).search,origin:host})).status,400);
+});
+
+test('closed opt-in pilot cannot enrol or export anyone except the owner',async()=>{
+ const {env,db,call}=await setup();
+ env.NEWSLETTER_SIGNUP_ENABLED='true';
+ assert.equal((await call('preferences',{...optin,cookie:other})).status,200);
+ const ordinary=(await (await call('audience',{auth:secret,query:'?kind=verification'})).json()).recipients[0];
+ const ordinaryLink=new URL(ordinary.confirmationUrl);
+ delete env.NEWSLETTER_SIGNUP_ENABLED; env.NEWSLETTER_PILOT_ENABLED='true';
+ assert.equal((await call('confirm',{method:'POST',query:ordinaryLink.search,origin:host,cookie:null})).status,400);
+ assert.equal((await call('preferences',{...optin,cookie:other})).status,503);
+ db.prepare('UPDATE users SET email=? WHERE id=?').run(ADMIN_EMAIL,'u');
+ assert.deepEqual(await (await call('preferences',optin)).json(),{status:'pending',canSubscribe:true});
+ const pending=(await (await call('audience',{auth:secret,query:'?kind=verification'})).json()).recipients;
+ assert.deepEqual(pending.map(row=>row.email),[ADMIN_EMAIL]);
+ const u=new URL(pending[0].confirmationUrl);
+ const h=await call('confirm',{query:u.search,cookie:null}); assert.equal(h.status,200);
+ assert.deepEqual((await (await call('audience',{auth:secret})).json()).recipients,[]);
+ assert.equal((await call('confirm',{method:'POST',query:u.search,origin:host,cookie:null})).status,200);
+ const pilot=(await (await call('audience',{auth:secret})).json()).recipients;
+ assert.deepEqual(pilot.map(row=>row.email),[ADMIN_EMAIL]);
+ assert.equal((await unsubscribeResponse(new Request(pilot[0].unsubscribeUrl),env)).status,200);
+ assert.equal((await (await call('audience',{auth:secret})).json()).recipients.length,1);
+ assert.equal((await unsubscribeResponse(new Request(pilot[0].unsubscribeUrl,{method:'POST',body:new URLSearchParams({'List-Unsubscribe':'One-Click'})}),env)).status,200);
+ assert.deepEqual((await (await call('audience',{auth:secret})).json()).recipients,[]);
+ assert.deepEqual(await (await call('preferences')).json(),{status:'off',canSubscribe:true});
+ assert.equal((await (await call('summary')).json()).enrollmentOpen,false);
 });

@@ -7537,8 +7537,17 @@ function secureEqual(a, b) {
   for (let n = 0; n < a.length; n++) diff |= a.charCodeAt(n) ^ b.charCodeAt(n);
   return diff === 0;
 }
-function canEnroll(env2) {
-  return env2.NEWSLETTER_SIGNUP_ENABLED === "true" && HEX.test(env2.NEWSLETTER_TOKEN_KEY ?? "") && env2.NEWSLETTER_TOKEN_KEY !== env2.NEWSLETTER_AUDIENCE_TOKEN;
+function keysReady(env2) {
+  return HEX.test(env2.NEWSLETTER_TOKEN_KEY ?? "") && HEX.test(env2.NEWSLETTER_AUDIENCE_TOKEN ?? "") && env2.NEWSLETTER_TOKEN_KEY !== env2.NEWSLETTER_AUDIENCE_TOKEN;
+}
+function publicEnrollment(env2) {
+  return env2.NEWSLETTER_SIGNUP_ENABLED === "true" && keysReady(env2);
+}
+function pilotOnly(env2) {
+  return env2.NEWSLETTER_PILOT_ENABLED === "true" && !publicEnrollment(env2) && keysReady(env2);
+}
+function canEnroll(env2, email) {
+  return publicEnrollment(env2) || pilotOnly(env2) && isAdminEmail(email);
 }
 function isEligibleEmail(email) {
   return typeof email === "string" && email.length <= 254 && EMAIL.test(email);
@@ -7579,7 +7588,7 @@ async function preferences(request, env2, db, now) {
       WHERE n.user_id=? AND n.email=?`).bind(user.id, email).first();
     const active = current?.confirmed_at != null && current.unsubscribed_at === null && !!await db.prepare("SELECT 1" + ACTIVE + " WHERE n.user_id=?").bind(user.id).first();
     const pending = current?.confirmed_at === null && current.expires_at > now;
-    return json2({ status: active ? "subscribed" : pending ? "pending" : "off", canSubscribe: canEnroll(env2) });
+    return json2({ status: active ? "subscribed" : pending ? "pending" : "off", canSubscribe: canEnroll(env2, email) });
   }, "state");
   if (request.method === "GET") return state();
   if (request.method !== "POST") return json2({ message: "Method not allowed." }, 405, { Allow: "GET, POST" });
@@ -7595,7 +7604,7 @@ async function preferences(request, env2, db, now) {
   if (body.action !== "subscribe" || body.consent !== true || Object.keys(body).some((k) => !["action", "consent"].includes(k))) {
     throw endpointError(400, "Explicitly agree to receive PlexPoint Weekly.");
   }
-  if (!canEnroll(env2)) throw endpointError(503, "Newsletter sign-ups are not open yet.");
+  if (!canEnroll(env2, email)) throw endpointError(503, "Newsletter sign-ups are not open yet.");
   await db.prepare(`INSERT INTO newsletter_consent(user_id,email,nonce,consent_version,requested_at,expires_at)
     SELECT id,lower(email),?,?,?,? FROM users WHERE id=? AND lower(email)=? AND account_status='enabled'
     ON CONFLICT(user_id) DO UPDATE SET email=excluded.email,nonce=excluded.nonce,consent_version=excluded.consent_version,
@@ -7612,7 +7621,7 @@ async function confirmation(request, env2, db, now) {
   const nonce = url.searchParams.get("r") ?? "", token = url.searchParams.get("t") ?? "";
   const unavailable = /* @__PURE__ */ __name(() => confirmPage("This confirmation link is no longer valid", "Sign in to My PlexPoint to make a new request.", "", 400), "unavailable");
   if (!HEX.test(nonce) || !TOKEN2.test(token) || url.searchParams.getAll("r").length !== 1 || url.searchParams.getAll("t").length !== 1) return unavailable();
-  if (!canEnroll(env2)) return confirmPage("Newsletter sign-ups are paused", "No subscription was changed.", "", 503);
+  if (!publicEnrollment(env2) && !pilotOnly(env2)) return confirmPage("Newsletter sign-ups are paused", "No subscription was changed.", "", 503);
   if (request.method === "GET") return confirmPage(
     "Confirm PlexPoint Weekly",
     "Subscribe to the weekly email about new films and shows. You can unsubscribe at any time.",
@@ -7620,7 +7629,7 @@ async function confirmation(request, env2, db, now) {
   );
   if (request.headers.get("Origin") !== url.origin || request.headers.get("Sec-Fetch-Site") === "cross-site") return unavailable();
   const row = await db.prepare(ROWS + CONSENT + " WHERE n.nonce=? AND n.confirmed_at IS NULL AND n.expires_at>?").bind(nonce, now).first();
-  if (!row || !secureEqual(await signedToken(env2, "confirm", row), token)) return unavailable();
+  if (!row || !canEnroll(env2, row.email) || !secureEqual(await signedToken(env2, "confirm", row), token)) return unavailable();
   const confirmationId = randomHex(32);
   const unsubscribeHash = await hashNewsletterToken(await signedToken(env2, "unsubscribe", row));
   const results = await db.batch([
@@ -7650,10 +7659,11 @@ async function audience(request, env2, db, now) {
     throw endpointError(400, "Invalid audience query.");
   }
   const verification = kind === "verification";
-  if (verification && !canEnroll(env2)) return json2({ recipients: [], next: null });
+  const scoped = pilotOnly(env2);
+  if (verification && !publicEnrollment(env2) && !scoped) return json2({ recipients: [], next: null });
   const comparator = only ? "n.nonce=?" : "n.nonce>?";
-  const sql = ROWS + (verification ? "" : ",s.unsubscribe_token_hash") + (verification ? CONSENT : ACTIVE) + " WHERE " + comparator + (verification ? " AND n.confirmed_at IS NULL AND n.expires_at>?" : " AND n.confirmed_at IS NOT NULL") + " ORDER BY n.nonce LIMIT 101";
-  const rows = (await db.prepare(sql).bind(...verification ? [only || after, now] : [only || after]).all()).results;
+  const sql = ROWS + (verification ? "" : ",s.unsubscribe_token_hash") + (verification ? CONSENT : ACTIVE) + " WHERE " + comparator + (verification ? " AND n.confirmed_at IS NULL AND n.expires_at>?" : " AND n.confirmed_at IS NOT NULL") + (scoped ? " AND n.email=?" : "") + " ORDER BY n.nonce LIMIT 101";
+  const rows = (await db.prepare(sql).bind(only || after, ...verification ? [now] : [], ...scoped ? [ADMIN_EMAIL] : []).all()).results;
   const recipients = await Promise.all(rows.slice(0, 100).map(async (row) => {
     const type = verification ? "confirm" : "unsubscribe";
     const token = await signedToken(env2, type, row);
@@ -7687,7 +7697,7 @@ async function newsletterAudienceResponse(request, env2, action, now = Date.now(
     return json2({
       active: result[0].results[0].count,
       pending: result[1].results[0].count,
-      enrollmentOpen: canEnroll(env2)
+      enrollmentOpen: publicEnrollment(env2)
     });
   } catch (e) {
     if (e instanceof AuthError) return json2({ message: e.message }, e.status);
@@ -7713,6 +7723,9 @@ var init_newsletter_audience = __esm({
     __name(endpointError, "endpointError");
     __name(json2, "json");
     __name(secureEqual, "secureEqual");
+    __name(keysReady, "keysReady");
+    __name(publicEnrollment, "publicEnrollment");
+    __name(pilotOnly, "pilotOnly");
     __name(canEnroll, "canEnroll");
     __name(isEligibleEmail, "isEligibleEmail");
     __name(signedToken, "signedToken");
