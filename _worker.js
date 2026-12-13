@@ -7168,7 +7168,40 @@ async function hashNewsletterToken(token) {
   return Array.from(new Uint8Array(digest2), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 function page(title2, content, status = 200, extra = {}) {
-  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><html lang="en"><title>${title2} | PlexPoint</title><style>html{color-scheme:light dark}body{font:16px/1.55 system-ui;margin:0;padding:32px;color:CanvasText;background:Canvas}main{max-width:480px;margin:10vh auto;padding:28px;border:1px solid GrayText;border-radius:18px}small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.14em}h1{line-height:1.18}button{border:0;border-radius:10px;font:inherit;font-weight:700;padding:12px 16px;background:#ffc183;color:#23190f;cursor:pointer}a{color:LinkText}</style><main><small>PlexPoint Weekly</small><h1>${title2}</h1>${content}</main></html>`, {
+  const preview = title2 === "Unsubscribe preview" || title2 === "Preview complete";
+  const isSuccess = title2 === "Preview complete" || title2 === "Unsubscribe request processed";
+  const symbol = isSuccess ? '<path d="m5 12 4 4L19 6"/>' : '<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m5 7 7 5 7-5"/>';
+  return new Response(`<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>${title2} | PlexPoint</title>
+<style>
+:root{color-scheme:dark;--bg:#101218;--card:#1a1e27;--text:#f5f6f9;--sub:#bac2cf;--line:#ffffff21;--accent:#ffb266}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;color:var(--text);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -12%,#3a2c24 0,transparent 48%),var(--bg)}
+main{width:min(100%,520px);padding:clamp(23px,5vw,42px);background:linear-gradient(145deg,#242731,var(--card) 60%);border:1px solid var(--line);border-radius:24px;box-shadow:0 22px 70px #0004}
+.brand{display:flex;align-items:center;gap:10px;margin:0 0 24px;color:var(--text);font-size:15px;font-weight:750;letter-spacing:-.02em}
+.brand-mark{width:10px;height:10px;background:var(--accent);border-radius:3px;transform:rotate(-12deg);box-shadow:0 0 17px #ffb26640}
+.eyebrow{margin:0 0 8px;color:var(--accent);text-transform:uppercase;font-weight:750;font-size:11px;letter-spacing:.16em}
+.symbol{width:48px;height:48px;margin:0 0 17px;display:grid;place-items:center;border:1px solid #ffb26645;border-radius:14px;color:var(--accent);background:#ffb26613}
+.symbol svg{width:24px;height:24px}
+h1{margin:0 0 12px;font-size:clamp(27px,6vw,38px);line-height:1.12;letter-spacing:-.045em;text-wrap:balance}
+.copy p{margin:0 0 16px;color:var(--sub)}
+.copy p:last-child{margin-bottom:0}
+form{margin:23px 0 0}
+button{min-height:46px;border:1px solid transparent;border-radius:12px;padding:10px 17px;background:var(--accent);color:#25170b;font:inherit;font-weight:750;cursor:pointer}
+button:hover{background:#ffc88e}
+footer{margin-top:26px;padding-top:15px;border-top:1px solid var(--line);font-size:14px}
+footer a{display:inline-block;padding:4px 0;color:var(--sub);text-decoration:none}
+footer a:hover{color:var(--text);text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #f9f4ed;outline-offset:4px}
+@media(max-width:420px){body{place-items:start center;padding-top:26px}main{border-radius:18px}button{width:100%}}
+</style></head>
+<body><main aria-labelledby="page-title">
+<div class="brand"><span class="brand-mark" aria-hidden="true"></span>PlexPoint Weekly</div>
+<div class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${symbol}</svg></div>
+<p class="eyebrow">${preview ? "Preview \xB7 no changes" : "Email preferences"}</p>
+<h1 id="page-title">${title2}</h1><div class="copy">${content}</div>
+<footer><a href="/">\u2190 Back to PlexPoint</a></footer></main></body></html>`, {
     status,
     headers: {
       "Content-Type": "text/html; charset=utf-8",
@@ -7191,9 +7224,9 @@ async function unsubscribeResponse(request, env2) {
       return page("This preview link isn\u2019t valid", "", 400);
     }
     if (request.method === "POST") {
-      return page("Preview complete", '<p>This was a demo. You haven\u2019t been unsubscribed or enrolled, and no preferences were changed.</p><a href="/">Back to PlexPoint</a>');
+      return page("Preview complete", "<p>This was a demo. No subscription or preferences were changed.</p>");
     }
-    const response = page("Unsubscribe preview", `<p>This shows how an unsubscribe link works. No newsletter subscription is linked to this preview.</p><form method="post" action="${PATH}?preview=1"><button type="submit">Try unsubscribe</button></form>`);
+    const response = page("Unsubscribe preview", `<p>Try the unsubscribe button below. This preview won\u2019t change any subscriptions or account settings.</p><form method="post" action="${PATH}?preview=1"><button type="submit">Try unsubscribe</button></form>`);
     if (request.method === "HEAD") return new Response(null, { status: response.status, headers: response.headers });
     return response;
   }
@@ -7242,7 +7275,7 @@ async function unsubscribeResponse(request, env2) {
   } catch {
     return page("Couldn\u2019t update your preference", "<p>Please try the link again later. We can\u2019t confirm that you\u2019ve been unsubscribed.</p>", 503);
   }
-  return page("Unsubscribe request processed", '<p>If this link belongs to an active subscription, it has been removed from PlexPoint Weekly. Your membership is unchanged.</p><a href="/">Back to PlexPoint</a>');
+  return page("Unsubscribe request processed", "<p>If this link was linked to an active subscription, you\u2019ll no longer receive PlexPoint Weekly. Your membership is unchanged.</p>");
 }
 var TOKEN, PATH, OPTION;
 var init_newsletter = __esm({

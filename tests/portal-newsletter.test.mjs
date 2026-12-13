@@ -52,10 +52,16 @@ test('the safe preview works with no database and cannot edit or enrol anyone', 
   const forbidD1 = { get PORTAL_DB() { throw Error('Preview must not access D1'); } };
   const get = await unsubscribeResponse(new Request(url), forbidD1);
   assert.equal(get.status, 200);
-  assert.match(await get.text(), /No newsletter subscription is linked to this preview/);
+  const html = await get.text();
+  assert.match(html, /<main aria-labelledby="page-title">/);
+  assert.match(html, /Preview · no changes/);
+  assert.match(html, /won’t change any subscriptions or account settings/);
+  assert.match(html, /<button type="submit">Try unsubscribe<\/button>/);
+  assert.match(html, /href="\/">← Back to PlexPoint/);
+  assert.match(get.headers.get('content-security-policy'), /form-action 'self'/);
   const post = await unsubscribeResponse(new Request(url, { method: 'POST' }), forbidD1);
   assert.equal(post.status, 200);
-  assert.match(await post.text(), /no preferences were changed/);
+  assert.match(await post.text(), /No subscription or preferences were changed/);
   assert.equal((await unsubscribeResponse(new Request(url + '&t=' + 'a'.repeat(43)), forbidD1)).status, 400);
   assert.equal((await unsubscribeResponse(new Request(url + '&preview=1'), forbidD1)).status, 400);
 });
