@@ -33,6 +33,7 @@ function adminUser(row, now) {
         status: "open",
         starts_at: row.billing_starts_at,
         ends_at: row.billing_ends_at,
+        base_ends_at: row.billing_first_due_at,
         amount_due_minor: row.amount_due_minor,
         monthly_price_minor: row.billing_monthly_price_minor,
         confirmed_minor: row.confirmed_minor,
@@ -41,6 +42,7 @@ function adminUser(row, now) {
       const demoPayment = row.subscription_provider === "demo_seed";
       return {
         status: demoPayment ? "paid" : period.paymentStatus,
+        ...(demoPayment ? { demo: true } : {}),
         nextDueAt: period.endsAt,
         amountDueMinor: period.amountDueMinor,
         outstandingMinor: demoPayment ? 0 : period.outstandingMinor,
@@ -77,7 +79,7 @@ export async function adminUsersResponse(request, env) {
       r.status AS referral_status, r.order_id AS referral_order_id,
       s.access_status AS subscription_status, s.starts_at, s.ends_at, s.provider AS subscription_provider,
       t.name AS tier_name, t.monthly_price_minor, t.currency AS subscription_currency,
-      bp.id AS billing_period_id, bp.starts_at AS billing_starts_at, bp.ends_at AS billing_ends_at,
+      bp.id AS billing_period_id, bp.starts_at AS billing_starts_at, bp.ends_at AS billing_ends_at, bp.base_ends_at AS billing_first_due_at,
       bp.amount_due_minor, COALESCE(bp.base_amount_due_minor, bp.amount_due_minor) AS billing_monthly_price_minor,
       bp.currency AS billing_currency,
       COALESCE(pt.confirmed_minor, 0) AS confirmed_minor,

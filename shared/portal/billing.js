@@ -31,13 +31,22 @@ function dateTimestamp(value, label) {
   return timestamp;
 }
 
-function addCalendarMonths(timestamp, months) {
+function addCalendarMonths(timestamp, months, renewalDay) {
   const source = new Date(timestamp);
-  const day = source.getUTCDate();
+  const day = renewalDay ?? source.getUTCDate();
   const target = new Date(Date.UTC(source.getUTCFullYear(), source.getUTCMonth() + months, 1));
   const lastDay = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
   target.setUTCDate(Math.min(day, lastDay));
   return target.getTime();
+}
+
+// Preserve an anniversary across a short month. An explicitly custom first
+// due date remains the anchor for later renewals.
+function billingRenewalDay(startsAt, firstDueAt) {
+  const start = new Date(startsAt), end = new Date(firstDueAt);
+  if (!Number.isFinite(end.getTime())) return start.getUTCDate();
+  const months = (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + end.getUTCMonth() - start.getUTCMonth();
+  return months > 0 && addCalendarMonths(startsAt, months) === end.getTime() ? start.getUTCDate() : end.getUTCDate();
 }
 
 function startOfUtcDay(timestamp) {
@@ -54,23 +63,23 @@ function startOfUtcMonth(timestamp) {
 // complete additional calendar month is another charge.  This stays a pure
 // calculation while the manager is being viewed, so merely opening a customer
 // cannot alter their subscription or entitlement.
-function missedMonthlyCycles(endsAt, now) {
+function missedMonthlyCycles(endsAt, now, renewalDay) {
   const today = startOfUtcDay(now);
   let cycles = 0;
   let nextCycleAt = Number(endsAt);
-  while (cycles < 120 && addCalendarMonths(nextCycleAt, 1) <= today) {
+  while (cycles < 120 && addCalendarMonths(nextCycleAt, 1, renewalDay) <= today) {
     cycles += 1;
-    nextCycleAt = addCalendarMonths(nextCycleAt, 1);
+    nextCycleAt = addCalendarMonths(nextCycleAt, 1, renewalDay);
   }
   return cycles;
 }
 
-function monthlyCyclesCovered(startsAt, endsAt) {
+function monthlyCyclesCovered(startsAt, endsAt, renewalDay) {
   let cycles = 0;
   let boundary = Number(startsAt);
   while (cycles < 120 && boundary < Number(endsAt)) {
     cycles += 1;
-    boundary = addCalendarMonths(boundary, 1);
+    boundary = addCalendarMonths(boundary, 1, renewalDay);
   }
   return cycles;
 }
@@ -90,11 +99,12 @@ export function accruedBillingPeriod(row, now = Date.now()) {
   const confirmedMinor = Number(row.confirmed_minor || 0);
   const pendingMinor = Number(row.pending_minor || 0);
   const monthlyPriceMinor = Number(row.monthly_price_minor ?? row.amount_due_minor);
-  const includedCycles = monthlyPriceMinor <= 0 ? 0 : monthlyCyclesCovered(Number(row.starts_at), Number(row.ends_at));
+  const renewalDay = billingRenewalDay(Number(row.starts_at), Number(row.base_ends_at ?? row.ends_at));
+  const includedCycles = monthlyPriceMinor <= 0 ? 0 : monthlyCyclesCovered(Number(row.starts_at), Number(row.ends_at), renewalDay);
   const scheduledAmountDueMinor = Math.max(amountDueMinor, monthlyPriceMinor * includedCycles);
   const missedCycles = row.status === "void" || monthlyPriceMinor <= 0
     ? 0
-    : missedMonthlyCycles(Number(row.ends_at), now);
+    : missedMonthlyCycles(Number(row.ends_at), now, renewalDay);
   const accruedAmountDueMinor = scheduledAmountDueMinor + (monthlyPriceMinor * missedCycles);
   const period = {
     id: row.id,
@@ -105,6 +115,7 @@ export function accruedBillingPeriod(row, now = Date.now()) {
     amountDueMinor: accruedAmountDueMinor,
     storedAmountDueMinor: amountDueMinor,
     includedCycles,
+    renewalDay,
     monthlyPriceMinor,
     missedCycles,
     monthsDue: monthlyPriceMinor > 0 ? Math.max(1, Math.ceil(accruedAmountDueMinor / monthlyPriceMinor)) : 0,
@@ -170,7 +181,7 @@ export async function billingForUser(db, userId, { includeVoided = false, includ
   const periodResult = await db.prepare(`SELECT
     bp.id, bp.tier_id, t.name AS tier_name, bp.starts_at, bp.ends_at,
     bp.amount_due_minor, COALESCE(bp.base_amount_due_minor, bp.amount_due_minor) AS monthly_price_minor,
-    bp.currency, bp.status,
+    bp.currency, bp.status, bp.base_ends_at,
     COALESCE(SUM(CASE WHEN p.status = 'confirmed' THEN p.amount_minor ELSE 0 END), 0) AS confirmed_minor,
     COALESCE(SUM(CASE WHEN p.status = 'pending' THEN p.amount_minor ELSE 0 END), 0) AS pending_minor
     FROM billing_periods bp
@@ -178,7 +189,7 @@ export async function billingForUser(db, userId, { includeVoided = false, includ
     LEFT JOIN payments p ON p.billing_period_id = bp.id
     WHERE bp.subscription_id = ?
     GROUP BY bp.id, bp.tier_id, t.name, bp.starts_at, bp.ends_at, bp.amount_due_minor,
-      bp.base_amount_due_minor, bp.currency, bp.status
+      bp.base_amount_due_minor, bp.currency, bp.status, bp.base_ends_at
     ORDER BY bp.starts_at DESC LIMIT 24`).bind(subscription.id).all();
   const periods = (periodResult.results || []).map((row) => {
     const period = accruedBillingPeriod(row, now);
@@ -213,6 +224,7 @@ export async function billingForUser(db, userId, { includeVoided = false, includ
       endsAt: subscription.ends_at == null ? null : Number(subscription.ends_at),
       monthlyPriceMinor: Number(subscription.monthly_price_minor),
       currency: subscription.currency,
+      ...(subscription.provider === "demo_seed" ? { demo: true } : {}),
     },
     currentPeriod,
     lastPayment,
@@ -310,7 +322,7 @@ async function savePlan(db, actor, body, now) {
   const startsAt = dateTimestamp(body.startsOn, "plan start date");
   const endsAt = dateTimestamp(body.nextDueOn, "next payment due date");
   if (endsAt <= startsAt) throw new AuthError(400, "The next payment date must be after the plan start date.");
-  const billedMonths = monthlyCyclesCovered(startsAt, endsAt);
+  const billedMonths = monthlyCyclesCovered(startsAt, endsAt, billingRenewalDay(startsAt, endsAt));
   const amountDueMinor = Number(tier.monthly_price_minor) * billedMonths;
 
   const existing = await db.prepare("SELECT id FROM subscriptions WHERE user_id = ?").bind(userId).first();
@@ -573,14 +585,29 @@ async function recordPayment(db, actor, body, now) {
   if (monthlyPriceMinor === 0) throw new AuthError(409, "This plan does not require payment.");
   // Apply arrears only up to the payment's effective date. This keeps a
   // backdated payment from being charged for months that had not happened yet.
-  const missedCycles = missedMonthlyCycles(Number(period.ends_at), receivedAt);
-  const materializedEndsAt = addCalendarMonths(Number(period.ends_at), missedCycles);
+  const renewalDay = billingRenewalDay(Number(period.starts_at), Number(period.base_ends_at));
+  const missedCycles = missedMonthlyCycles(Number(period.ends_at), receivedAt, renewalDay);
+  const materializedEndsAt = missedCycles ? addCalendarMonths(Number(period.ends_at), missedCycles, renewalDay) : Number(period.ends_at);
   const scheduledAmountDueMinor = Math.max(Number(period.amount_due_minor),
-    monthlyPriceMinor * monthlyCyclesCovered(Number(period.starts_at), Number(period.ends_at)));
+    monthlyPriceMinor * monthlyCyclesCovered(Number(period.starts_at), Number(period.ends_at), renewalDay));
   const accruedAmountDueMinor = scheduledAmountDueMinor + (monthlyPriceMinor * missedCycles);
   const hasOutstandingBalance = Number(period.confirmed_minor) < accruedAmountDueMinor;
-  const coverageStartsAt = hasOutstandingBalance ? Number(period.starts_at) : Number(period.ends_at);
-  const coverageEndsAt = addCalendarMonths(coverageStartsAt, coverageMonths);
+  const quickMark = body.quickMark === true;
+  const confirmed = Number(period.confirmed_minor);
+  const requestedStart = hasOutstandingBalance ?
+    (confirmed >= monthlyPriceMinor ? addCalendarMonths(Number(period.starts_at), Math.floor(confirmed / monthlyPriceMinor), renewalDay) : Number(period.starts_at)) :
+    Number(period.ends_at);
+  if (quickMark) {
+    const current = (await billingForUser(db, userId, { now })).currentPeriod;
+    const expectedAmount = hasOutstandingBalance ? Math.min(accruedAmountDueMinor - confirmed,
+      monthlyPriceMinor - confirmed % monthlyPriceMinor) : monthlyPriceMinor;
+    if (!current || current.id !== period.id || current.pendingMinor > 0 || receivedAt !== todayStart ||
+        coverageMonths !== 1 || amountMinor !== expectedAmount || reference !== ("SP-" + period.id + "-" + requestedStart)) {
+      throw new AuthError(409, "The payment balance changed. Reload the member and try again.");
+    }
+  }
+  const coverageStartsAt = quickMark ? requestedStart : hasOutstandingBalance ? Number(period.starts_at) : Number(period.ends_at);
+  const coverageEndsAt = addCalendarMonths(coverageStartsAt, coverageMonths, renewalDay);
   const requestedCoverageMinor = monthlyPriceMinor * coverageMonths;
   const periodExtensionMinor = hasOutstandingBalance
     ? Math.max(0, requestedCoverageMinor - accruedAmountDueMinor)

@@ -57,6 +57,7 @@ const postRequest = (path, cookie, body) => new Request(`https://portal.example.
 });
 
 test("an admin assigns a plan, records payments and members see their own billing history", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-10-02T12:00:00Z"));
   const { sqlite, env } = setup(t);
   const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
   const member = await register(env, "member@example.test", "Member");
@@ -119,6 +120,7 @@ test("an admin assigns a plan, records payments and members see their own billin
 });
 
 test("a plan saved across several unpaid months starts with the full balance due", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-10-02T12:00:00Z"));
   const { sqlite, env } = setup(t);
   const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
   const member = await register(env, "three-months@example.test", "Three Months");
@@ -180,6 +182,7 @@ test("billing access is private and admin mutations are owner-only and same-orig
 });
 
 test("one payment can catch up several months or prepay several months ahead", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-10-02T12:00:00Z"));
   const { env } = setup(t);
   const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
   const member = await register(env, "multi-month@example.test", "Multi Month");
@@ -222,6 +225,7 @@ test("one payment can catch up several months or prepay several months ahead", a
 });
 
 test("voiding a payment preserves its audit trail and restores the outstanding balance", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-10-02T12:00:00Z"));
   const { sqlite, env } = setup(t);
   const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
   const member = await register(env, "member@example.test", "Member");
@@ -245,6 +249,7 @@ test("voiding a payment preserves its audit trail and restores the outstanding b
 });
 
 test("the admin user list includes an automatically calculated payment state", async (t) => {
+  t.mock.method(Date, "now", () => Date.parse("2026-10-02T12:00:00Z"));
   const { env } = setup(t);
   const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
   const member = await register(env, "member@example.test", "Member");
@@ -351,4 +356,65 @@ test("a cookie-free Simply Pay manager session can list and open a customer", as
   assert.equal(detail.status, 200, await detail.clone().text());
   assert.equal((await detail.json()).account.id, member.user.id);
   assert.equal(detail.headers.get("Access-Control-Allow-Origin"), headers.Origin);
+});
+
+test("quick mark settles one month and restores a 31st renewal after February", async (t) => {
+  const { env } = setup(t);
+  t.mock.method(Date, "now", () => Date.parse("2027-03-02T12:00:00Z"));
+  const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
+  const member = await register(env, "month-end@example.test", "Month End");
+  const request = body => adminBillingResponse(postRequest("/api/portal/admin/billing", admin.cookie, {
+    userId: member.user.id, ...body,
+  }), env);
+  const plan = await request({action:"save_plan",tierId:"gold",accessStatus:"enabled",startsOn:"2027-01-31",nextDueOn:"2027-02-28"});
+  assert.equal(plan.status,200);
+  const {billing} = await plan.json();
+  const p = billing.currentPeriod;
+  assert.equal(p.renewalDay,31);
+  const first = {action:"record_payment",quickMark:true,amountMinor:p.monthlyPriceMinor,coverageMonths:1,receivedOn:"2027-03-02",method:"other",reference:'SP-'+p.id+'-'+p.startsAt};
+  const wrong = await request({...first,amountMinor:first.amountMinor-1});
+  assert.equal(wrong.status,409);
+  const marked = await request(first);
+  assert.equal(marked.status,200,await marked.clone().text());
+  const initial = (await marked.json()).billing;
+  assert.equal(initial.subscription.endsAt,Date.parse("2027-02-28"));
+  assert.equal(initial.currentPeriod.outstandingMinor,0);
+  assert.equal((await request(first)).status,409);
+  const renewed = await request({...first,reference:'SP-'+p.id+'-'+initial.subscription.endsAt});
+  assert.equal(renewed.status,200,await renewed.clone().text());
+  const next = (await renewed.json()).billing;
+  const receipt = next.payments.find(payment => payment.reference.endsWith(String(initial.subscription.endsAt)));
+  assert.equal(receipt.coverageStartsAt,Date.parse("2027-02-28"));
+  assert.equal(receipt.coverageEndsAt,Date.parse("2027-03-31"));
+  assert.equal(next.subscription.endsAt,Date.parse("2027-03-31"));
+  assert.equal(next.currentPeriod.outstandingMinor,0);
+});
+
+test("quick mark clears the oldest month without shifting the 14th or clearing later arrears", async (t) => {
+  const { env } = setup(t);
+  t.mock.method(Date, "now", () => Date.parse("2026-12-16T12:00:00Z"));
+  const admin = await register(env, "jacobnathan1718@gmail.com", "Jacob");
+  const member = await register(env, "fourteenth@example.test", "Fourteenth");
+  const request = body => adminBillingResponse(postRequest("/api/portal/admin/billing", admin.cookie, {
+    userId: member.user.id, ...body,
+  }), env);
+  const setupPlan = await request({action:"save_plan",tierId:"gold",accessStatus:"enabled",startsOn:"2026-10-14",nextDueOn:"2026-11-14"});
+  const p = (await setupPlan.json()).billing.currentPeriod;
+  assert.equal(p.outstandingMinor,2*p.monthlyPriceMinor);
+  const pay = start => request({action:"record_payment",quickMark:true,amountMinor:p.monthlyPriceMinor,
+    coverageMonths:1,receivedOn:"2026-12-16",method:"other",reference:'SP-'+p.id+'-'+Date.parse(start)});
+  let result=await pay("2026-10-14");
+  assert.equal(result.status,200,await result.clone().text());
+  let info=(await result.json()).billing;
+  assert.equal(info.currentPeriod.outstandingMinor,p.monthlyPriceMinor);
+  assert.equal(info.lastPayment.coverageStartsAt,Date.parse("2026-10-14"));
+  result=await pay("2026-11-14");
+  assert.equal(result.status,200,await result.clone().text());
+  info=(await result.json()).billing;
+  assert.equal(info.currentPeriod.outstandingMinor,0);
+  result=await pay("2026-12-14");
+  assert.equal(result.status,200,await result.clone().text());
+  info=(await result.json()).billing;
+  assert.equal(info.subscription.endsAt,Date.parse("2027-01-14"));
+  assert.equal(info.currentPeriod.outstandingMinor,0);
 });
